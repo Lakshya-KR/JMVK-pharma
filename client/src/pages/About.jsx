@@ -1,216 +1,89 @@
-import {
-  Container,
-  Typography,
-  Box,
-  Grid,
-  Paper,
-  Card,
-  CardContent,
-  useTheme,
-  useMediaQuery,
-} from '@mui/material';
-import ScienceIcon from '@mui/icons-material/Science';
-import LocalHospitalIcon from '@mui/icons-material/LocalHospital';
-import EmojiObjectsIcon from '@mui/icons-material/EmojiObjects';
-import PeopleIcon from '@mui/icons-material/People';
+import { Link } from 'react-router-dom';
+import Breadcrumbs from '../components/Breadcrumbs';
+import { ArrowRight } from '../components/Icons';
+import { CATEGORIES, COMPANY, PRODUCTS } from '../data/products';
 
-const About = () => {
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
-  const values = [
-    {
-      icon: <ScienceIcon sx={{ fontSize: 40 }} />,
-      title: 'Research Excellence',
-      description: 'Committed to advancing pharmaceutical research and development through innovation and scientific excellence.',
-    },
-    {
-      icon: <LocalHospitalIcon sx={{ fontSize: 40 }} />,
-      title: 'Quality Healthcare',
-      description: 'Dedicated to providing high-quality healthcare solutions that improve patient outcomes worldwide.',
-    },
-    {
-      icon: <EmojiObjectsIcon sx={{ fontSize: 40 }} />,
-      title: 'Innovation',
-      description: 'Continuously innovating to develop new and improved pharmaceutical products and solutions.',
-    },
-    {
-      icon: <PeopleIcon sx={{ fontSize: 40 }} />,
-      title: 'Patient-Centric',
-      description: 'Putting patients first in everything we do, ensuring their needs and well-being are our top priority.',
-    },
-  ];
+const VALUES = [
+  ['Quality first', 'Formulations sourced from licensed manufacturing partners and supplied with complete product literature.'],
+  ['Patient focus', 'Child-friendly flavours, accurate dosing devices and sugar-free options where it matters.'],
+  ['Integrity', 'Transparent compositions and honest product information for healthcare professionals.'],
+  ['Partnership', 'Long-term relationships with doctors, chemists, stockists and field teams.'],
+];
 
+export default function About() {
   return (
-    <Container maxWidth="lg" sx={{ py: { xs: 4, md: 8 } }}>
-      {/* Hero Section */}
-      <Box
-        sx={{
-          mb: { xs: 4, md: 8 },
-          textAlign: 'center',
-          background: `linear-gradient(90deg, ${theme.palette.primary.main} 0%, ${theme.palette.secondary.main} 100%)`,
-          color: 'white',
-          borderRadius: 3,
-          p: { xs: 3, md: 6 },
-          boxShadow: 3,
-        }}
-      >
-        <Typography variant={isMobile ? 'h4' : 'h3'} component="h1" gutterBottom>
-          About <span style={{ fontFamily: 'Qeensides', fontStyle: 'italic', fontWeight: 'bold', color: 'black' }}>JMVK Pharma</span>
-        </Typography>
-        <Typography variant="h6" color="inherit" paragraph>
-          Advancing Healthcare Through Innovation
-        </Typography>
-      </Box>
+    <div className="container-site pt-10">
+      <Breadcrumbs items={[['Home', '/'], ['About', '/about']]} />
 
-      {/* Company Overview */}
-      <Grid container spacing={4} sx={{ mb: { xs: 4, md: 8 } }} alignItems="center">
-        <Grid item xs={12} md={6}>
-          <Typography variant="h4" gutterBottom>
-            Our Story
-          </Typography>
-          <Typography paragraph>
-            Founded with a vision to revolutionize healthcare, <span style={{ fontFamily: 'Qeensides', fontStyle: 'italic', fontWeight: 'bold', color: 'black' }}>JMVK Pharma</span> has grown into a leading
-            pharmaceutical company dedicated to improving lives through innovative solutions. Our
-            journey began with a simple yet powerful mission: to make quality healthcare accessible
-            to all.
-          </Typography>
-          <Typography paragraph>
-            Today, we stand as a testament to our commitment to excellence, innovation, and patient
-            care. Our state-of-the-art facilities and dedicated team of professionals work
-            tirelessly to develop and deliver pharmaceutical products that meet the highest
-            standards of quality and efficacy.
-          </Typography>
-        </Grid>
-        <Grid item xs={12} md={6}>
-          <Box
-            component="img"
-            src="/about-company.jpg"
-            alt="JMVK Pharma Facility"
-            sx={{
-              width: '100%',
-              height: { xs: 180, sm: 250, md: 320 },
-              objectFit: 'cover',
-              borderRadius: 3,
-              boxShadow: 4,
-            }}
-          />
-        </Grid>
-      </Grid>
+      <header className="mt-6 grid gap-10 lg:grid-cols-2 lg:items-end">
+        <div>
+          <p className="eyebrow">About us</p>
+          <h1 className="mt-2 font-display text-4xl font-semibold leading-tight tracking-tight sm:text-6xl">
+            Caring. Committed. <span className="italic text-brand-600">For life.</span>
+          </h1>
+        </div>
+        <p className="text-lg leading-relaxed text-ink-soft">
+          <span className="font-brand font-bold italic text-ink">JMVK Pharma</span> is a New Delhi–based pharmaceutical marketing company
+          bringing {PRODUCTS.length} carefully chosen formulations to doctors and patients across India — in association with{' '}
+          {COMPANY.partner}, {COMPANY.partnerAddress}.
+        </p>
+      </header>
 
-      {/* Mission and Vision */}
-      <Paper elevation={3} sx={{ p: { xs: 2, md: 4 }, mb: { xs: 4, md: 8 }, borderRadius: 3 }}>
-        <Grid container spacing={4}>
-          <Grid item xs={12} md={6}>
-            <Typography variant="h4" gutterBottom>
-              Our Mission
-            </Typography>
-            <Typography paragraph>
-              To improve global healthcare by developing and providing innovative pharmaceutical
-              solutions that enhance the quality of life for patients worldwide. We are committed
-              to maintaining the highest standards of quality, safety, and efficacy in all our
-              products.
-            </Typography>
-          </Grid>
-          <Grid item xs={12} md={6}>
-            <Typography variant="h4" gutterBottom>
-              Our Vision
-            </Typography>
-            <Typography paragraph>
-              To be a global leader in pharmaceutical innovation, recognized for our commitment to
-              excellence, patient care, and sustainable healthcare solutions. We aim to transform
-              the future of healthcare through continuous research and development.
-            </Typography>
-          </Grid>
-        </Grid>
-      </Paper>
+      <section className="mt-16 grid gap-6 md:grid-cols-2">
+        <div className="rounded-3xl bg-ink p-10 text-white">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-200">Our mission</p>
+          <p className="mt-4 font-display text-2xl leading-snug">
+            To make quality, affordable medicines accessible — and to give every prescriber complete, accurate information about what they prescribe.
+          </p>
+        </div>
+        <div className="rounded-3xl bg-brand-50 p-10">
+          <p className="eyebrow">Our vision</p>
+          <p className="mt-4 font-display text-2xl leading-snug text-ink">
+            To be a trusted name in respiratory, paediatric, anti-infective and nutrition care across India.
+          </p>
+        </div>
+      </section>
 
-      {/* Core Values */}
-      <Typography variant="h4" gutterBottom align="center" sx={{ mb: 4 }}>
-        Our Core Values
-      </Typography>
-      <Grid container spacing={4}>
-        {values.map((value, index) => (
-          <Grid item xs={12} sm={6} md={3} key={index}>
-            <Card
-              sx={{
-                height: '100%',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                textAlign: 'center',
-                p: 2,
-                borderRadius: 3,
-                boxShadow: 2,
-                background: theme.palette.mode === 'dark' ? theme.palette.grey[900] : '#fafbfc',
-                transition: 'transform 0.2s',
-                '&:hover': {
-                  transform: 'scale(1.04)',
-                  boxShadow: 6,
-                },
-              }}
-            >
-              <Box sx={{ color: 'primary.main', mb: 2 }}>{value.icon}</Box>
-              <CardContent>
-                <Typography variant="h6" gutterBottom>
-                  {value.title}
-                </Typography>
-                <Typography variant="body2" color="text.secondary">
-                  {value.description}
-                </Typography>
-              </CardContent>
-            </Card>
-          </Grid>
-        ))}
-      </Grid>
+      <section className="mt-20">
+        <h2 className="font-display text-3xl font-semibold">What we stand for</h2>
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {VALUES.map(([t, d], i) => (
+            <div key={t} className="card p-7">
+              <span className="font-display text-4xl font-semibold text-brand-200">0{i + 1}</span>
+              <h3 className="mt-3 text-lg font-semibold">{t}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
-      {/* CSR Section */}
-      <Box sx={{ mt: { xs: 4, md: 8 } }}>
-        <Typography variant="h4" gutterBottom align="center">
-          Corporate Social Responsibility
-        </Typography>
-        <Typography paragraph align="center">
-          At <span style={{ fontFamily: '"Playfair Display", serif', fontStyle: 'italic', fontWeight: 'bold', color: 'black' }}>JMVK Pharma</span>, we believe in giving back to society and making a positive impact on
-          the communities we serve. Our CSR initiatives focus on healthcare access, education,
-          and environmental sustainability.
-        </Typography>
-        <Grid container spacing={4} sx={{ mt: 2 }}>
-          <Grid item xs={12} md={4}>
-            <Paper sx={{ p: 3, height: '100%', borderRadius: 3, boxShadow: 2 }}>
-              <Typography variant="h6" gutterBottom>
-                Healthcare Access
-              </Typography>
-              <Typography>
-                Providing free medical camps and essential medicines to underprivileged
-                communities.
-              </Typography>
-            </Paper>
-          </Grid>
-          <Grid item xs={12} md={4}>
-            <Paper sx={{ p: 3, height: '100%', borderRadius: 3, boxShadow: 2 }}>
-              <Typography variant="h6" gutterBottom>
-                Education
-              </Typography>
-              <Typography>
-                Supporting educational initiatives and providing scholarships to deserving
-                students in the field of healthcare.
-              </Typography>
-            </Paper>
-          </Grid>
-          <Grid item xs={12} md={4}>
-            <Paper sx={{ p: 3, height: '100%', borderRadius: 3, boxShadow: 2 }}>
-              <Typography variant="h6" gutterBottom>
-                Environmental Sustainability
-              </Typography>
-              <Typography>
-                Implementing eco-friendly practices and reducing our carbon footprint through
-                sustainable manufacturing processes.
-              </Typography>
-            </Paper>
-          </Grid>
-        </Grid>
-      </Box>
-    </Container>
+      <section className="mt-20">
+        <h2 className="font-display text-3xl font-semibold">Our portfolio</h2>
+        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {CATEGORIES.map((c) => (
+            <Link key={c.id} to={`/therapy/${c.id}`} className="group card flex items-center justify-between p-5 hover:border-brand-200">
+              <span className="flex items-center gap-3 font-semibold"><span aria-hidden="true" className="text-xl">{c.icon}</span>{c.name}</span>
+              <span className="flex items-center gap-2 text-sm text-ink-soft">{PRODUCTS.filter((p) => p.category === c.id).length} <ArrowRight className="transition-transform group-hover:translate-x-1" /></span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-20 rounded-3xl bg-mist p-10 md:p-14">
+        <div className="grid gap-8 md:grid-cols-[1.5fr_1fr] md:items-center">
+          <div>
+            <h2 className="font-display text-3xl font-semibold">Corporate social responsibility</h2>
+            <p className="mt-4 leading-relaxed text-ink-soft">
+              We believe in giving back to the communities we serve — supporting health awareness, access to essential medicines and
+              education initiatives in the regions where we work.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 md:justify-end">
+            <Link to="/career" className="btn btn-dark">Join our team</Link>
+            <Link to="/contact" className="btn btn-ghost">Partner with us</Link>
+          </div>
+        </div>
+      </section>
+    </div>
   );
-};
-
-export default About; 
+}

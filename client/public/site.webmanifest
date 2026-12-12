@@ -1,0 +1,9 @@
+{
+  "name": "JMVK Pharma",
+  "short_name": "JMVK Pharma",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f6f1",
+  "theme_color": "#0b2236",
+  "icons": [{ "src": "/logo.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

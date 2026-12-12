@@ -12,6 +12,19 @@ A full-stack pharmaceutical company website built with React.js and Node.js.
 - Login/Register Panel for clients/distributors
 - Admin Panel for product management
 
+## Product catalogue & SEO (client)
+
+- **Catalogue data** lives in `client/src/data/products.js` (42 products from the 2026 Biovintis product-detail brochure: composition, strengths, indications, pack, flavour). Edit this file to add or change products. Brochure page images are in `client/public/brochure/`.
+- **Pages:** `/products` (search by brand, salt or indication + filters), `/products/:slug`, `/therapy/:id`, `/compositions` (A–Z salt index) and `/compositions/:slug`, `/brochure` (visual aid with presentation mode and PDF download).
+- **SEO:** `npm run build` prerenders every public route to static HTML with its own title, description, canonical, Open Graph tags and schema.org JSON-LD (`Drug`, `BreadcrumbList`, `ItemList`, `Organization`, `WebSite` search). It also writes `sitemap.xml` and `robots.txt` (`client/scripts/prerender.mjs`).
+- **Before deploying**, set the real domain in `client/.env`:
+
+  ```
+  VITE_SITE_URL=https://your-domain.com
+  ```
+
+- **Hosting:** deploy `client/dist`. Netlify (`public/_redirects`) and Vercel (`vercel.json`) rules serve prerendered pages directly and send other routes (login, admin) to the SPA shell `app.html`.
+
 ## Tech Stack
 
 - Frontend: React.js (Vite)

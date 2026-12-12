@@ -1,75 +1,56 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { ThemeProvider, createTheme } from '@mui/material';
+import { Suspense, lazy } from 'react';
+import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import Seo from './components/Seo';
 import Home from './pages/Home';
 import Products from './pages/Products';
 import ProductDetail from './pages/ProductDetail';
+import Brochure from './pages/Brochure';
+import Compositions, { CompositionDetail } from './pages/Compositions';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import Career from './pages/Career';
-import Login from './pages/Login';
-import Register from './pages/Register';
-import AdminDashboard from './pages/admin/Dashboard';
-import PrivateRoute from './components/PrivateRoute';
+import NotFound from './pages/NotFound';
 
-const theme = createTheme({
-  palette: {
-    primary: {
-      main: '#1976d2',
-    },
-    secondary: {
-      main: '#dc004e',
-    },
-  },
-  typography: {
-    fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
-    h1: {
-      fontSize: '2.5rem',
-      fontWeight: 500,
-    },
-    h2: {
-      fontSize: '2rem',
-      fontWeight: 500,
-    },
-    h3: {
-      fontSize: '1.75rem',
-      fontWeight: 500,
-    },
-  },
-});
+// Account & admin screens use MUI; load them on demand.
+const MuiShell = lazy(() => import('./components/MuiShell'));
+const Login = lazy(() => import('./pages/Login'));
+const Register = lazy(() => import('./pages/Register'));
+const AdminDashboard = lazy(() => import('./pages/admin/Dashboard'));
+const PrivateRoute = lazy(() => import('./components/PrivateRoute'));
 
-function App() {
+const Mui = ({ children }) => (
+  <Suspense fallback={<div className="container-site py-32 text-center text-ink-soft">Loading…</div>}>
+    <MuiShell>{children}</MuiShell>
+  </Suspense>
+);
+
+export default function App() {
   return (
-    <ThemeProvider theme={theme}>
-      <Router>
-        <div className="app">
-          <Navbar />
-          <main className="main-content">
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/products" element={<Products />} />
-              <Route path="/products/:id" element={<ProductDetail />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/contact" element={<Contact />} />
-              <Route path="/career" element={<Career />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="/register" element={<Register />} />
-              <Route
-                path="/admin/*"
-                element={
-                  <PrivateRoute>
-                    <AdminDashboard />
-                  </PrivateRoute>
-                }
-              />
-            </Routes>
-          </main>
-          <Footer />
-        </div>
-      </Router>
-    </ThemeProvider>
+    <div className="flex min-h-screen flex-col">
+      <Seo />
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
+      <Navbar />
+      <main id="main" className="flex-1">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/products" element={<Products />} />
+          <Route path="/products/:slug" element={<ProductDetail />} />
+          <Route path="/therapy/:therapy" element={<Products />} />
+          <Route path="/compositions" element={<Compositions />} />
+          <Route path="/compositions/:slug" element={<CompositionDetail />} />
+          <Route path="/brochure" element={<Brochure />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/career" element={<Career />} />
+          <Route path="/login" element={<Mui><Login /></Mui>} />
+          <Route path="/register" element={<Mui><Register /></Mui>} />
+          <Route path="/admin/*" element={<Mui><PrivateRoute><AdminDashboard /></PrivateRoute></Mui>} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <Footer />
+    </div>
   );
 }
-
-export default App;

@@ -1,74 +1,67 @@
-import { Container, Typography, Box, Paper, TextField, Button, Snackbar, Alert } from '@mui/material';
 import { useState } from 'react';
+import Breadcrumbs from '../components/Breadcrumbs';
+import api from '../utils/api';
 
-const Career = () => {
-  const [form, setForm] = useState({ name: '', email: '', message: '' });
-  const [snackbar, setSnackbar] = useState({ open: false, message: '', severity: 'success' });
+const ROLES = ['Medical Representative', 'Area Sales Manager', 'Distributor / Stockist', 'Office & Operations', 'Other'];
+const empty = { name: '', email: '', phone: '', role: ROLES[0], city: '', message: '' };
 
-  const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
+export default function Career() {
+  const [form, setForm] = useState(empty);
+  const [status, setStatus] = useState('idle');
+  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
-  const handleSubmit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    // Here you could connect to a backend endpoint for job applications
-    setSnackbar({ open: true, message: 'Application submitted! We will contact you soon.', severity: 'success' });
-    setForm({ name: '', email: '', message: '' });
+    setStatus('sending');
+    try {
+      await api.post('/contact', {
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        subject: `Job application — ${form.role}${form.city ? ` (${form.city})` : ''}`,
+        message: form.message,
+      });
+      setStatus('sent');
+      setForm(empty);
+    } catch {
+      setStatus('error');
+    }
   };
-
-  const handleCloseSnackbar = () => setSnackbar({ ...snackbar, open: false });
 
   return (
-    <Container maxWidth="md" sx={{ py: 8 }}>
-      <Typography variant="h3" component="h1" gutterBottom align="center">
-        Careers at <span style={{ fontFamily: 'Qeensides', fontStyle: 'italic', fontWeight: 'bold', color: 'black' }}>JMVK Pharma</span>
-      </Typography>
-      <Typography align="center" sx={{ mb: 4 }}>
-        We are always looking for talented individuals to join our team. Submit your details and we will get in touch if a suitable position is available.
-      </Typography>
-      <Paper sx={{ p: 4 }}>
-        <form onSubmit={handleSubmit}>
-          <TextField
-            label="Name"
-            name="name"
-            value={form.name}
-            onChange={handleChange}
-            fullWidth
-            required
-            sx={{ mb: 2 }}
-          />
-          <TextField
-            label="Email"
-            name="email"
-            value={form.email}
-            onChange={handleChange}
-            fullWidth
-            required
-            sx={{ mb: 2 }}
-          />
-          <TextField
-            label="Message / Cover Letter"
-            name="message"
-            value={form.message}
-            onChange={handleChange}
-            fullWidth
-            multiline
-            rows={4}
-            required
-            sx={{ mb: 2 }}
-          />
-          <Button type="submit" variant="contained" color="primary" fullWidth>
-            Submit Application
-          </Button>
+    <div className="container-site pt-10">
+      <Breadcrumbs items={[['Home', '/'], ['Careers', '/career']]} />
+      <div className="mt-6 grid gap-12 lg:grid-cols-[1fr_1.3fr]">
+        <header>
+          <p className="eyebrow">Careers</p>
+          <h1 className="mt-2 font-display text-4xl font-semibold tracking-tight sm:text-5xl">Grow with <span className="font-brand italic">JMVK Pharma</span></h1>
+          <p className="mt-4 text-lg text-ink-soft">
+            We’re building field and partner teams across India. Share your details and we’ll be in touch when a suitable role opens in your territory.
+          </p>
+          <ul className="mt-8 space-y-3 text-ink-soft">
+            {ROLES.slice(0, 4).map((r) => <li key={r} className="flex items-center gap-3"><span className="h-2 w-2 rounded-full bg-brand-500" />{r}</li>)}
+          </ul>
+        </header>
+        <form onSubmit={submit} className="card space-y-4 p-6 md:p-10">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className="block text-sm font-semibold">Full name<input required value={form.name} onChange={set('name')} className="input mt-1.5" autoComplete="name" /></label>
+            <label className="block text-sm font-semibold">Phone<input required value={form.phone} onChange={set('phone')} className="input mt-1.5" inputMode="tel" /></label>
+          </div>
+          <label className="block text-sm font-semibold">Email<input required type="email" value={form.email} onChange={set('email')} className="input mt-1.5" /></label>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className="block text-sm font-semibold">Role<select value={form.role} onChange={set('role')} className="input mt-1.5">{ROLES.map((r) => <option key={r}>{r}</option>)}</select></label>
+            <label className="block text-sm font-semibold">City / territory<input value={form.city} onChange={set('city')} className="input mt-1.5" /></label>
+          </div>
+          <label className="block text-sm font-semibold">Experience & message<textarea required rows={5} value={form.message} onChange={set('message')} className="input mt-1.5" /></label>
+          <div className="flex flex-wrap items-center gap-4">
+            <button disabled={status === 'sending'} className="btn btn-primary disabled:opacity-60">{status === 'sending' ? 'Sending…' : 'Submit application'}</button>
+            <p aria-live="polite" className="text-sm">
+              {status === 'sent' && <span className="font-semibold text-brand-700">Application received — thank you!</span>}
+              {status === 'error' && <span className="text-red-600">Could not submit right now. Please email us instead.</span>}
+            </p>
+          </div>
         </form>
-      </Paper>
-      <Snackbar open={snackbar.open} autoHideDuration={6000} onClose={handleCloseSnackbar}>
-        <Alert onClose={handleCloseSnackbar} severity={snackbar.severity} sx={{ width: '100%' }}>
-          {snackbar.message}
-        </Alert>
-      </Snackbar>
-    </Container>
+      </div>
+    </div>
   );
-};
-
-export default Career; 
+}
