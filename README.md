@@ -12,22 +12,29 @@ A full-stack pharmaceutical company website built with React.js and Node.js.
 - Login/Register Panel for clients/distributors
 - Admin Panel for product management
 
-## Product catalogue & SEO (client)
+## Website (client/) — Next.js
 
-- **Catalogue data** lives in `client/src/data/products.js` (42 products from the 2026 Biovintis product-detail brochure: composition, strengths, indications, pack, flavour). Edit this file to add or change products. Brochure page images are in `client/public/brochure/`.
-- **Pages:** `/products` (search by brand, salt or indication + filters), `/products/:slug`, `/therapy/:id`, `/compositions` (A–Z salt index) and `/compositions/:slug`, `/brochure` (visual aid with presentation mode and PDF download).
-- **SEO:** `npm run build` prerenders every public route to static HTML with its own title, description, canonical, Open Graph tags and schema.org JSON-LD (`Drug`, `BreadcrumbList`, `ItemList`, `Organization`, `WebSite` search). It also writes `sitemap.xml` and `robots.txt` (`client/scripts/prerender.mjs`).
-- **Before deploying**, set the real domain in `client/.env`:
+The public website in `client/` is a **Next.js 16 (App Router)** app, exported as a fully static site.
+
+- **Run locally:** `cd client && npm install && npm run dev` → http://localhost:3000
+- **Build:** `npm run build` → static site in `client/out/` (preview it with `npm start`)
+- **Deploy:** Vercel (auto-detects Next.js) or Netlify with build command `npm run build` and publish directory `out`. Any static host works.
+- **Environment** (`client/.env.local`, or the host's settings):
 
   ```
-  VITE_SITE_URL=https://your-domain.com
+  NEXT_PUBLIC_SITE_URL=https://your-domain.com      # canonical URLs, sitemap, Open Graph
+  NEXT_PUBLIC_API_URL=https://jmvk-pharma.onrender.com/api   # Express backend (server/)
   ```
 
-- **Hosting:** deploy `client/dist`. Netlify (`public/_redirects`) and Vercel (`vercel.json`) rules serve prerendered pages directly and send other routes (login, admin) to the SPA shell `app.html`.
+- **Catalogue data:** `client/lib/products.js` — 42 products from the 2026 Biovintis product-detail brochure (composition, strengths, indications, pack, flavour). Brochure page images live in `client/public/brochure/`.
+- **Pages:** `/products` (search + filters), `/products/[slug]`, `/therapy/[id]`, `/compositions` (A–Z salt index) and `/compositions/[slug]`, `/brochure` (full-screen presenter + PDF), `/about`, `/contact`, `/career`, `/login`, `/register`.
+- **SEO:** every page is pre-built HTML with its own title, description, canonical URL, Open Graph tags and schema.org JSON-LD (`Drug`, `BreadcrumbList`, `ItemList`, `Organization`, `WebSite` search box). `sitemap.xml`, `robots.txt` and the web manifest are generated at build time.
+- **Design:** mobile-first — bottom tab bar, full-screen instant search (⌘K / `/` on desktop), bottom-sheet filters, sticky WhatsApp / call bar on product pages. Fonts: Instrument Serif (headings), Geist (text), Geist Mono (strengths & labels).
+- **Admin:** product and enquiry management is the separate `admin/` app.
 
 ## Tech Stack
 
-- Frontend: React.js (Vite)
+- Frontend: Next.js 16 (React 19, Tailwind CSS v4)
 - Backend: Node.js + Express.js
 - Database: MongoDB
 - Admin Panel: React Admin
