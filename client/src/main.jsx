@@ -16,5 +16,5 @@ const app = (
 );
 
 // Public pages are prerendered to static HTML at build time; hydrate those.
-if (root.hasChildNodes()) hydrateRoot(root, app);
+if (root.firstElementChild) hydrateRoot(root, app);
 else createRoot(root).render(app);
