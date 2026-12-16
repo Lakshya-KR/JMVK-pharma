@@ -26,26 +26,26 @@ export default function SaltIndex() {
           <SearchIcon className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-3" />
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filter molecules…" className="field !rounded-full pl-12" />
         </label>
-        <nav aria-label="Alphabet" className="no-scrollbar -mx-2 mt-1 flex gap-2 overflow-x-auto px-2 py-3">
+        <nav aria-label="Alphabet" className="no-scrollbar -mx-[1.125rem] mt-1 flex gap-2 overflow-x-auto px-[1.125rem] pb-3.5 pt-3 md:mx-0 md:px-1">
           {groups.map(([k]) => (
-            <a key={k} href={`#letter-${k}`} className="grid h-9 min-w-9 shrink-0 place-items-center rounded-lg bg-surface font-mono text-sm ring-1 ring-line hover:ring-ink-3">{k}</a>
+            <a key={k} href={`#letter-${k}`} className="grid h-11 min-w-11 shrink-0 place-items-center rounded-[0.9rem] bg-surface font-display text-[0.95rem] font-bold text-ink-2 shadow-[var(--shadow-clay-sm)] hover:text-brand active:shadow-[var(--shadow-clay-pressed)]">{k}</a>
           ))}
         </nav>
       </div>
 
-      <div className="mt-6 space-y-10">
+      <div className="mt-4 space-y-8 md:mt-6 md:space-y-10">
         {groups.map(([k, items]) => (
-          <section key={k} id={`letter-${k}`} className="scroll-mt-44">
-            <h2 className="display border-b border-line pb-2 text-4xl text-brand">{k}</h2>
-            <ul className="mt-2 divide-y divide-line md:mt-4 md:grid md:grid-cols-2 md:gap-3 md:divide-y-0 lg:grid-cols-3">
+          <section key={k} id={`letter-${k}`} className="scroll-mt-56">
+            <h2 className="display px-1 text-[2rem] text-brand">{k}</h2>
+            <ul className="clay-list mt-3 md:mt-4 md:grid md:grid-cols-2 md:gap-4 md:overflow-visible md:rounded-none md:bg-transparent md:shadow-none lg:grid-cols-3">
               {items.map((i) => (
-                <li key={i.slug} className="py-3 md:card md:p-4">
+                <li key={i.slug} className="px-4 py-3 md:rounded-[1.4rem] md:!border-t-0 md:bg-surface md:p-5 md:shadow-[var(--shadow-clay-sm)]">
                   <Link href={`/compositions/${i.slug}`} className="flex min-h-11 items-center justify-between gap-3 font-semibold hover:text-brand md:min-h-0">
-                    {i.name}<span className="font-mono text-xs text-ink-3">{i.products.length}</span>
+                    {i.name}<span className="grid h-6 min-w-6 place-items-center rounded-full bg-brand-soft px-1.5 font-mono text-[0.7rem] text-brand-deep">{i.products.length}</span>
                   </Link>
-                  <p className="mt-1 text-sm leading-relaxed text-ink-2">
+                  <p className="text-sm leading-relaxed text-ink-2">
                     {i.products.map((s, n) => (
-                      <span key={s}>{n > 0 && ' · '}<Link href={`/products/${s}`} className="inline-block py-1 hover:text-brand hover:underline">{productBySlug[s].name}</Link></span>
+                      <span key={s}>{n > 0 && ' · '}<Link href={`/products/${s}`} className="inline-block py-1.5 hover:text-brand hover:underline">{productBySlug[s].name}</Link></span>
                     ))}
                   </p>
                 </li>

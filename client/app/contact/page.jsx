@@ -40,14 +40,14 @@ export default function ContactPage() {
         </div>
 
         <aside className="space-y-4">
-          <div className="rounded-[1.75rem] bg-ink p-6 text-white/75 md:p-8">
+          <div className="clay-dark rounded-[1.75rem] p-6 md:p-8">
             <h2 className="display text-3xl text-white">Head office</h2>
             <address className="mt-5 space-y-4 text-sm not-italic">
               <p className="flex gap-3"><PinIcon className="mt-0.5 shrink-0 text-brand-bright" />{a.street}, {a.locality} – {a.postalCode}</p>
-              {COMPANY.phones.map((p) => <p key={p} className="flex gap-3"><PhoneIcon className="shrink-0 text-brand-bright" /><a href={`tel:${p.replace(/\s/g, '')}`} className="hover:text-white">{p}</a></p>)}
+              {COMPANY.phones.map((p) => <p key={p} className="flex gap-3"><PhoneIcon className="shrink-0 text-brand-bright" /><a href={`tel:${p.replace(/\s/g, '')}`} className="-my-2 py-2 hover:text-white">{p}</a></p>)}
               <p className="flex gap-3"><MailIcon className="shrink-0 text-brand-bright" /><a href={`mailto:${COMPANY.email}`} className="break-all hover:text-white">{COMPANY.email}</a></p>
             </address>
-            <a href={map} target="_blank" rel="noopener noreferrer" className="btn btn-sm mt-6 bg-white/10 text-white hover:bg-white/20">Open in Google Maps</a>
+            <a href={map} target="_blank" rel="noopener noreferrer" className="btn btn-sm btn-glass mt-6">Open in Google Maps</a>
           </div>
           <div className="card p-6 md:p-8">
             <h2 className="font-semibold">Business hours</h2>

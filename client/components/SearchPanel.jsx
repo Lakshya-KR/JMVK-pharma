@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { CATEGORIES, ingredientIndex, searchProducts, thumbFor } from '@/lib/products';
 import { ArrowRight, CloseIcon, SearchIcon } from './Icons';
+import CategoryIcon from './CategoryIcon';
 
 const SUGGEST = ['Levosalbutamol', 'Cefpodoxime', 'Montelukast', 'Vitamin D3', 'Typhoid', 'Iron'];
 
@@ -57,7 +58,7 @@ export default function SearchPanel({ open, onClose, inputRef }) {
         onClick={(e) => e.stopPropagation()}
         className="flex h-dvh w-full flex-col bg-paper md:mx-auto md:h-auto md:max-h-[72vh] md:max-w-2xl md:overflow-hidden md:rounded-3xl md:shadow-[var(--shadow-lift)]"
       >
-        <div className="flex items-center gap-2 border-b border-line bg-surface px-3 pt-[env(safe-area-inset-top)]">
+        <div className="relative z-10 flex items-center gap-2 bg-surface px-3 pt-[env(safe-area-inset-top)] shadow-[0_10px_24px_-16px_rgb(30_72_50/.4)]">
           <SearchIcon className="ml-2 shrink-0 text-ink-3" />
           <input
             ref={input}
@@ -71,7 +72,7 @@ export default function SearchPanel({ open, onClose, inputRef }) {
             enterKeyHint="search"
             autoComplete="off"
           />
-          <button onClick={onClose} tabIndex={open ? 0 : -1} className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-ink-2 hover:bg-mist" aria-label="Close search">
+          <button onClick={onClose} tabIndex={open ? 0 : -1} className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-surface text-ink-2 shadow-[var(--shadow-clay-sm)] active:shadow-[var(--shadow-clay-pressed)]" aria-label="Close search">
             <CloseIcon />
           </button>
         </div>
@@ -84,11 +85,11 @@ export default function SearchPanel({ open, onClose, inputRef }) {
                 {SUGGEST.map((s) => <button key={s} onClick={() => setQ(s)} className="chip">{s}</button>)}
               </div>
               <p className="kicker mt-8">Therapy areas</p>
-              <ul className="mt-2 divide-y divide-line">
+              <ul className="clay-list mt-3">
                 {CATEGORIES.map((c) => (
                   <li key={c.id}>
-                    <Link href={`/therapy/${c.id}`} onClick={onClose} className="flex min-h-12 items-center justify-between gap-3 py-2 text-[0.95rem] font-medium">
-                      {c.name}<ArrowRight className="text-ink-3" />
+                    <Link href={`/therapy/${c.id}`} onClick={onClose} className="flex min-h-14 items-center gap-3 px-3 py-2 text-[0.95rem] font-medium active:bg-paper">
+                      <CategoryIcon id={c.id} size="sm" /><span className="flex-1">{c.name}</span><ArrowRight className="text-ink-3" />
                     </Link>
                   </li>
                 ))}
@@ -108,9 +109,9 @@ export default function SearchPanel({ open, onClose, inputRef }) {
                     href={`/products/${p.slug}`}
                     onClick={() => { onClose(); setQ(''); }}
                     onMouseEnter={() => setActive(i)}
-                    className={`flex items-center gap-3 rounded-2xl p-2 ${i === active ? 'bg-surface shadow-[inset_0_0_0_1px_var(--color-line)]' : ''}`}
+                    className={`flex items-center gap-3 rounded-2xl p-2 ${i === active ? 'bg-surface shadow-[var(--shadow-clay-sm)]' : ''}`}
                   >
-                    <img src={thumbFor(p)} alt="" width="96" height="61" className="h-[3.4rem] w-[5.3rem] shrink-0 rounded-lg object-cover" />
+                    <img src={thumbFor(p)} alt="" width="96" height="61" className="h-[3.4rem] w-[5.3rem] shrink-0 rounded-xl bg-white object-cover shadow-[var(--shadow-clay-pressed)]" />
                     <span className="min-w-0 flex-1">
                       <span className="flex items-baseline gap-2">
                         <span className="truncate font-semibold">{p.name}</span>

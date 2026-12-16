@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import ProductCard from '@/components/ProductCard';
 import SearchTrigger from '@/components/SearchTrigger';
-import { ArrowRight, BookIcon, FlaskIcon, PhoneIcon, ShieldIcon, WhatsAppIcon } from '@/components/Icons';
+import { ArrowRight, BookIcon, DownloadIcon, FlaskIcon, PhoneIcon, ShieldIcon, WhatsAppIcon } from '@/components/Icons';
 import { CATEGORIES, COMPANY, DOSAGE_FORMS, PRODUCTS, ingredientIndex, productBySlug, thumbFor } from '@/lib/products';
 import { pageMeta } from '@/lib/site';
 import CategoryIcon from '@/components/CategoryIcon';
@@ -137,16 +137,16 @@ export default function Home() {
 
       {/* ── Brochure CTA ── */}
       <section className="wrap pt-14 md:pt-24">
-        <div className="relative overflow-hidden rounded-[2rem] bg-[linear-gradient(150deg,#1f5a3e,#12301f)] px-6 py-10 text-white shadow-[14px_22px_40px_-16px_rgb(18_48_31/.6),inset_-6px_-8px_16px_rgb(0_0_0/.25),inset_6px_6px_14px_rgb(255_255_255/.12)] md:rounded-[2.5rem] md:px-14 md:py-16">
+        <div className="clay-dark relative overflow-hidden rounded-[2rem] px-6 py-10 text-white md:rounded-[2.5rem] md:px-14 md:py-16">
           <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-brand-bright/25 blur-3xl" aria-hidden="true" />
           <div className="relative grid items-center gap-10 lg:grid-cols-2">
             <div>
-              <p className="font-bold text-[0.68rem] uppercase tracking-[0.06em] text-brand-bright">Visual aid · 2026</p>
+              <p className="font-bold text-[0.68rem] uppercase tracking-[0.06em] text-[#9be3b5]">Visual aid · 2026</p>
               <h2 className="display mt-3 text-[2.05rem] md:text-5xl">Flip through the <em>complete</em> brochure</h2>
-              <p className="mt-4 max-w-md text-white/65">All {PRODUCTS.length} product pages — swipe on your phone, or present full-screen during detailing.</p>
-              <div className="mt-8 flex flex-col gap-3 min-[420px]:flex-row">
+              <p className="mt-4 max-w-md text-white/75">All {PRODUCTS.length} product pages — swipe on your phone, or present full-screen during detailing.</p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link href="/brochure" className="btn btn-line">Open brochure <ArrowRight /></Link>
-                <a href="/jmvk-pharma-product-brochure-2026.pdf" download className="btn bg-white/10 text-white hover:bg-white/20">Download PDF</a>
+                <a href="/jmvk-pharma-product-brochure-2026.pdf" download className="btn btn-glass"><DownloadIcon /> Download PDF</a>
               </div>
             </div>
             <div className="grid grid-cols-3 gap-2 md:gap-3" aria-hidden="true">

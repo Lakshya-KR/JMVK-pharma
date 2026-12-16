@@ -74,11 +74,6 @@
     font-feature-settings: "ss01";
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
-    /* room for the mobile tab bar */
-    padding-bottom: calc(5.4rem + env(safe-area-inset-bottom));
-  }
-  @media (min-width: 768px) {
-    body { padding-bottom: 0; }
   }
   h1, h2, h3 { text-wrap: balance; }
   p { text-wrap: pretty; }
@@ -210,6 +205,33 @@
   }
   .clay-inset { background: var(--color-mist); border-radius: 1.1rem; box-shadow: var(--shadow-clay-pressed); }
 
+  /* clay card holding stacked rows (tables, FAQ, lists): soft hairlines instead of hard borders */
+  .clay-list {
+    background: var(--color-surface);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-clay);
+    overflow: hidden;
+  }
+  .clay-list > * + *, .hairlines > * + * { border-top: 1px solid rgb(30 72 50 / .08); }
+
+  /* deep forest clay surface (feature blocks, footer): replaces flat black panels */
+  .clay-dark {
+    background: linear-gradient(150deg, #1f5a3e 0%, #154630 45%, #10301f 100%);
+    color: rgb(255 255 255 / .78);
+    box-shadow:
+      14px 22px 40px -16px rgb(18 48 31 / .6),
+      inset -6px -8px 16px rgb(0 0 0 / .22),
+      inset 6px 6px 14px rgb(255 255 255 / .10);
+  }
+  .clay-dark em, .clay-dark .display em { color: #9be3b5; }
+  /* translucent pill button for dark surfaces */
+  .btn-glass {
+    background: rgb(255 255 255 / .1);
+    color: #fff;
+    box-shadow: inset 1px 1px 0 rgb(255 255 255 / .14), inset -1px -1px 0 rgb(0 0 0 / .12);
+  }
+  .btn-glass:hover { background: rgb(255 255 255 / .18); }
+
   /* puffy coloured icon tile */
   .clay-icon {
     display: grid;
@@ -236,6 +258,16 @@
     transition: box-shadow .15s, background-color .15s;
   }
   .field::placeholder { color: var(--color-ink-3); }
+  /* replace the native select arrow with a Lucide-style chevron */
+  select.field {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 2.75rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2345594f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+  }
+  textarea.field { resize: vertical; min-height: 6.5rem; }
   .field:focus { outline: none; background: var(--color-surface); box-shadow: var(--shadow-clay-pressed), 0 0 0 2px var(--color-brand-bright); }
   .label { display: block; font-size: .8125rem; font-weight: 700; color: var(--color-ink-2); margin-bottom: .45rem; }
 
@@ -243,6 +275,14 @@
   .no-scrollbar::-webkit-scrollbar { display: none; }
 
   .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+
+  /* Phones: the footer itself makes room for the floating dock (and the product
+     action bar), so no light strip shows below the dark footer. */
+  .site-footer { padding-bottom: calc(5.6rem + env(safe-area-inset-bottom)); }
+  body:has(.action-bar) .site-footer { padding-bottom: calc(9.6rem + env(safe-area-inset-bottom)); }
+  @media (min-width: 768px) {
+    .site-footer, body:has(.action-bar) .site-footer { padding-bottom: 0; }
+  }
 }
 
 .paper-grain {

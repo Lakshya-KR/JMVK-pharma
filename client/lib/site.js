@@ -1,4 +1,4 @@
-import { COMPANY, categoryById, compositionText, imageFor } from './products';
+import { COMPANY } from './products';
 
 // Public origin of the website: canonical URLs, Open Graph and sitemap.
 // Set NEXT_PUBLIC_SITE_URL in client/.env.local (or the host's env settings).
@@ -14,7 +14,8 @@ export function pageMeta({ title, description, path, image, imageAlt, imageSize,
     title,
     description,
     alternates: path ? { canonical: path } : undefined,
-    robots: noindex ? { index: false, follow: true } : undefined,
+    // Only set when needed: an explicit `robots: undefined` would drop the layout's robots tag.
+    ...(noindex ? { robots: { index: false, follow: true } } : {}),
     openGraph: { title, description, url: path, type, siteName: SITE_NAME, locale: 'en_IN', images: [ogImage] },
     twitter: { card: 'summary_large_image', title, description, images: [ogImage] },
   };
@@ -65,24 +66,6 @@ export const itemListLd = (name, products) => ({
   name,
   numberOfItems: products.length,
   itemListElement: products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/products/${p.slug}`), name: p.name })),
-});
-
-export const drugLd = (p) => ({
-  '@type': 'Drug',
-  '@id': abs(`/products/${p.slug}#drug`),
-  name: p.name,
-  url: abs(`/products/${p.slug}`),
-  image: abs(imageFor(p)),
-  description: `${p.generic}. ${p.indications.join(', ')}.`,
-  nonProprietaryName: compositionText(p),
-  dosageForm: p.form,
-  activeIngredient: p.composition.map((c) => `${c.ingredient} ${c.strength}`).join('; '),
-  prescriptionStatus: p.nutraceutical ? 'OTC' : 'PrescriptionOnly',
-  manufacturer: { '@type': 'Organization', name: p.marketedBy },
-  brand: { '@type': 'Brand', name: p.name },
-  category: categoryById[p.category].name,
-  ...(p.dosage ? { doseSchedule: { '@type': 'DoseSchedule', frequency: p.dosage } } : {}),
-  indication: p.indications.map((name) => ({ '@type': 'MedicalIndication', name })),
 });
 
 export const graph = (...nodes) => ({ '@context': 'https://schema.org', '@graph': nodes });

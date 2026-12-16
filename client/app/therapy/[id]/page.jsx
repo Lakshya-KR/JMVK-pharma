@@ -4,7 +4,8 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import Catalogue, { ProductGrid, TherapyTabs } from '@/components/Catalogue';
 import QuickReference from '@/components/QuickReference';
 import JsonLd from '@/components/JsonLd';
-import { CATEGORIES, PRODUCTS, categoryById } from '@/lib/products';
+import Link from 'next/link';
+import { CATEGORIES, PRODUCTS, categoryById, ingredientIndex } from '@/lib/products';
 import { breadcrumbLd, clip, graph, itemListLd, pageMeta } from '@/lib/site';
 import CategoryIcon from '@/components/CategoryIcon';
 
@@ -48,6 +49,16 @@ export default async function TherapyPage({ params }) {
         </Suspense>
       </div>
       <QuickReference products={list} title={`${c.short} — brand & composition`} />
+
+      {/* Internal links: molecules used in this therapy area */}
+      <section className="mt-10" aria-labelledby="molecules">
+        <h2 id="molecules" className="kicker">Molecules in {c.name}</h2>
+        <ul className="mt-3 flex flex-wrap gap-2">
+          {ingredientIndex.filter((i) => i.products.some((s) => list.some((p) => p.slug === s))).map((i) => (
+            <li key={i.slug}><Link href={`/compositions/${i.slug}`} className="chip">{i.name}</Link></li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }

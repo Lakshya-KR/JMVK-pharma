@@ -31,18 +31,18 @@ export default function AboutPage() {
           <h1 className="display mt-2 text-[2.54rem] md:text-8xl">Caring. Committed. <em className="text-brand">For life.</em></h1>
         </div>
         <p className="text-[1.0625rem] leading-relaxed text-ink-2 md:text-lg">
-          <span className="font-brand text-xl italic text-ink">JMVK Pharma</span> is a New Delhi–based pharmaceutical marketing company
+          <span className="font-brand pr-1 text-xl italic text-ink">JMVK Pharma</span> is a New Delhi–based pharmaceutical marketing company
           bringing {PRODUCTS.length} carefully chosen formulations to doctors and patients across India — in association with{' '}
           {COMPANY.partner}, {COMPANY.partnerAddress}.
         </p>
       </header>
 
       <section className="mt-12 grid gap-3 md:mt-20 md:grid-cols-2 md:gap-5">
-        <div className="rounded-[1.75rem] bg-ink p-7 text-white md:p-10">
-          <p className="font-bold text-[0.68rem] uppercase tracking-[0.06em] text-brand-bright">Mission</p>
+        <div className="clay-dark rounded-[1.75rem] p-7 text-white md:p-10">
+          <p className="font-bold text-[0.68rem] uppercase tracking-[0.06em] text-[#9be3b5]">Mission</p>
           <p className="display mt-4 text-[1.56rem] leading-tight md:text-[2.1rem]">To make quality, affordable medicines accessible — and give every prescriber complete, accurate information.</p>
         </div>
-        <div className="rounded-[1.75rem] bg-brand-soft p-7 md:p-10">
+        <div className="card rounded-[1.75rem] !bg-brand-soft p-7 md:p-10">
           <p className="kicker">Vision</p>
           <p className="display mt-4 text-[1.56rem] leading-tight text-brand-deep md:text-[2.1rem]">A trusted name in respiratory, paediatric, anti-infective and nutrition care across India.</p>
         </div>
@@ -63,7 +63,7 @@ export default function AboutPage() {
 
       <section className="mt-14 md:mt-24">
         <h2 className="display text-[1.89rem] md:text-5xl">Our portfolio</h2>
-        <ul className="mt-6 divide-y divide-line overflow-hidden rounded-[var(--radius-card)] bg-surface ring-1 ring-line md:mt-10">
+        <ul className="clay-list mt-6 md:mt-10">
           {CATEGORIES.map((c) => (
             <li key={c.id}>
               <Link href={`/therapy/${c.id}`} className="group flex min-h-16 items-center justify-between gap-4 px-5 py-3 hover:bg-paper">
@@ -75,7 +75,7 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      <section className="mt-14 rounded-[1.75rem] bg-mist p-7 md:mt-24 md:p-12">
+      <section className="clay-inset mt-14 !rounded-[1.75rem] p-7 md:mt-24 md:p-12">
         <h2 className="display text-[1.64rem] md:text-4xl">Corporate social responsibility</h2>
         <p className="mt-3 max-w-2xl leading-relaxed text-ink-2">We support health awareness, access to essential medicines and education initiatives in the regions where we work.</p>
         <div className="mt-7 grid grid-cols-2 gap-2 sm:flex">

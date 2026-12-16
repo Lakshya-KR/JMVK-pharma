@@ -13,8 +13,8 @@ export function FormTag({ form }) {
 export default function ProductCard({ product: p, priority = false }) {
   const cat = categoryById[p.category];
   return (
-    <article className="group card relative flex min-w-0 gap-3.5 p-2.5 transition-[box-shadow,transform] duration-300 hover:shadow-[var(--shadow-lift)] sm:flex-col sm:p-2.5 sm:gap-0 sm:hover:-translate-y-0.5">
-      <div className="relative w-[8.5rem] shrink-0 self-start overflow-hidden rounded-[1rem] bg-white shadow-[var(--shadow-clay-pressed)] sm:w-full sm:rounded-[1.15rem]">
+    <article className="group card relative flex min-w-0 gap-3 p-2.5 min-[380px]:gap-3.5 transition-[box-shadow,transform] duration-300 hover:shadow-[var(--shadow-lift)] sm:flex-col sm:p-2.5 sm:gap-0 sm:hover:-translate-y-0.5">
+      <div className="relative w-[7rem] shrink-0 min-[380px]:w-[8.5rem] self-start overflow-hidden rounded-[1rem] bg-white shadow-[var(--shadow-clay-pressed)] sm:w-full sm:rounded-[1.15rem]">
         <img
           src={thumbFor(p)}
           alt={`${p.name} ${p.form} — ${p.generic}`}
@@ -37,10 +37,10 @@ export default function ProductCard({ product: p, priority = false }) {
           <Link href={`/products/${p.slug}`} className="after:absolute after:inset-0">{p.name}</Link>
         </h3>
 
-        <ul className="mt-2 space-y-0.5 text-[0.8125rem] text-ink-2 sm:mt-3 sm:space-y-1 sm:text-sm">
+        <ul className="mt-2 space-y-1 text-[0.8125rem] text-ink-2 sm:mt-3 sm:space-y-1 sm:text-sm">
           {p.composition.slice(0, 3).map((c) => (
             <li key={c.ingredient} className="flex items-baseline justify-between gap-2 sm:border-b sm:border-dashed sm:border-line sm:pb-1 sm:last:border-0">
-              <span className="truncate">{cleanName(c.ingredient)}</span>
+              <span className="line-clamp-2 min-w-0 leading-snug [overflow-wrap:anywhere]">{cleanName(c.ingredient)}</span>
               {strengthOf(c.strength) && <span className="shrink-0 font-mono text-[0.75rem] text-ink sm:text-[0.8rem]">{strengthOf(c.strength)}</span>}
             </li>
           ))}

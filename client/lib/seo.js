@@ -27,15 +27,18 @@ export const brandName = (p) => strip(p.name).replace(FORM_WORDS, '');
  */
 export function nameVariants(p) {
   const base = brandName(p);
+  // Keep a stripped form word ("Ferovint-XT Suspension") so variants never point at a sibling product.
+  const suffix = (FORM_WORDS.exec(strip(p.name)) || [''])[0];
   const parts = base.split(/([\s-]+)/);
   const seps = [];
   for (let i = 1; i < parts.length; i += 2) if (isCode(parts[i + 1] || '')) seps.push(i);
+  if (base.endsWith('+')) return [`${base.slice(0, -1)} Plus${suffix}`];
   if (!seps.length) return [];
   const out = new Set();
   for (const sep of [' ', '-', '']) {
     const copy = [...parts];
     seps.forEach((i) => { copy[i] = sep; });
-    out.add(copy.join(''));
+    out.add(copy.join('') + suffix);
   }
   const own = [p.name.toLowerCase(), base.toLowerCase()];
   return [...out].filter((v) => !own.includes(v.toLowerCase()));
@@ -86,10 +89,13 @@ export function productSummary(p) {
   return p.indications.length ? `${first} It is used in ${usesText(p)}.` : first;
 }
 
+/** Name with dosage form unless the name already says it: "Vinticlav-625 Tablet", "JM-D3 Drops". */
+export const nameWithForm = (p) =>
+  (p.name.toLowerCase().includes(p.form.split(' ').pop().toLowerCase().replace(/s$/, '')) ? p.name : `${p.name} ${p.form}`);
+
 /** <title>, e.g. "Vinticlav-625 Tablet: Uses, Composition & Dosage". */
 export function productTitle(p) {
-  const hasForm = p.name.toLowerCase().includes(p.form.split(' ').pop().toLowerCase().replace(/s$/, ''));
-  const full = `${p.name}${hasForm ? '' : ` ${p.form}`}`;
+  const full = nameWithForm(p);
   for (const t of [`${full}: Uses, Composition & Dosage`, `${full}: Uses & Composition`, `${full} Composition`]) {
     if (t.length <= 62) return t;
   }
@@ -101,11 +107,19 @@ export function productDescription(p) {
   const comp = p.composition
     .map((c) => `${strip(c.ingredient)}${hasStrength(c.strength) ? ` ${c.strength.replace(/\s*\(.*?\)/g, '')}` : ''}`)
     .join(' + ');
-  const parts = [`${p.name} composition: ${comp}.`];
-  if (p.indications.length) parts.push(`Uses: ${usesText(p)}.`);
-  if (p.pack) parts.push(`Pack: ${p.pack}.`);
-  parts.push(`By ${p.marketedBy}.`);
-  return clip(parts.join(' '), 155);
+  const MAX = 155;
+  let out = `${p.name} composition: ${comp}.`;
+  if (out.length > MAX) return clip(out, MAX);
+  // Add as many uses as fit, whole items only, then pack and marketer if room remains.
+  const uses = p.indications.map(sentenceCase);
+  for (let n = uses.length; n > 0; n -= 1) {
+    const s = `${out} Uses: ${uses.slice(0, n).join(', ')}${n < uses.length ? ' and more' : ''}.`;
+    if (s.length <= MAX) { out = s; break; }
+  }
+  for (const extra of [p.pack && `Pack: ${p.pack}.`, `By ${p.marketedBy}.`]) {
+    if (extra && `${out} ${extra}`.length <= MAX) out = `${out} ${extra}`;
+  }
+  return out;
 }
 
 /** Products that share at least one molecule with p, grouped by molecule. */
@@ -205,7 +219,7 @@ export function productLd(p, crumbs) {
     '@type': 'Drug',
     '@id': `${url}#drug`,
     name: p.name,
-    alternateName: [...new Set([...nameVariants(p), `${brandName(p)} ${p.form}`].filter((n) => n !== p.name))],
+    alternateName: [...new Set([...nameVariants(p), nameWithForm(p)].filter((n) => n && n !== p.name))],
     proprietaryName: brandName(p),
     nonProprietaryName: compositionText(p),
     isProprietary: true,
@@ -287,10 +301,10 @@ export function llmsText({ full = false } = {}) {
     for (const p of list) {
       const url = abs(`/products/${p.slug}`);
       if (!full) {
-        lines.push(`- [${p.name} ${p.form}](${url}): ${ingredientsWithStrength(p)}${allStrengthsKnown(p) ? (perPhrase(p) ? ` ${perPhrase(p)}` : '') : ' (strengths as per label)'}.${p.indications.length ? ` Uses: ${usesText(p)}.` : ''}`);
+        lines.push(`- [${nameWithForm(p)}](${url}): ${ingredientsWithStrength(p)}${allStrengthsKnown(p) ? (perPhrase(p) ? ` ${perPhrase(p)}` : '') : ' (strengths as per label)'}.${p.indications.length ? ` Uses: ${usesText(p)}.` : ''}`);
         continue;
       }
-      lines.push(`### ${p.name} (${p.form})`, '', `URL: ${url}`, '');
+      lines.push(`### ${nameWithForm(p)}`, '', `URL: ${url}`, '');
       for (const { q, a } of productFaq(p)) lines.push(`**${q}**`, answerText(a), '');
       if (p.highlights.length) lines.push(`Brochure highlights: ${p.highlights.join('; ')}.`, '');
     }

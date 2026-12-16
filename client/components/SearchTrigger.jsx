@@ -10,10 +10,10 @@ export default function SearchTrigger({ chips = [] }) {
     <div>
       <button
         onClick={open}
-        className="flex h-14 w-full items-center gap-3 rounded-2xl bg-surface pl-4 pr-2 text-left shadow-[var(--shadow-float)] ring-1 ring-line transition-shadow hover:ring-ink-3 md:h-16 md:max-w-xl md:rounded-full md:pl-6"
+        className="flex h-14 w-full items-center gap-3 rounded-full bg-surface pl-5 pr-2 text-left shadow-[var(--shadow-clay)] transition-shadow hover:shadow-[var(--shadow-lift)] active:shadow-[var(--shadow-clay-pressed)] md:h-16 md:max-w-xl md:pl-6"
       >
         <SearchIcon className="shrink-0 text-ink-3" />
-        <span className="flex-1 truncate text-ink-3 md:text-[1.05rem]">Search brand, salt or indication</span>
+        <span className="flex-1 truncate text-ink-3 md:text-[1.05rem]"><span className="sm:hidden">Brand, salt or indication</span><span className="hidden sm:inline">Search brand, salt or indication</span></span>
         <span className="btn btn-brand btn-sm hidden min-[380px]:inline-flex md:min-h-12 md:px-6">Search</span>
       </button>
       {chips.length > 0 && (

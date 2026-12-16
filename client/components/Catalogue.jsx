@@ -69,9 +69,9 @@ export default function Catalogue({ category = null }) {
           ))}
         </div>
       </fieldset>
-      <label className="mt-6 flex min-h-12 cursor-pointer items-center justify-between gap-3 rounded-2xl bg-mist px-4">
+      <label className="clay-inset mt-6 flex min-h-14 cursor-pointer items-center justify-between gap-3 px-4 md:max-w-sm">
         <span className="font-medium">Paediatric products only</span>
-        <input type="checkbox" checked={paed} onChange={(e) => update('paediatric', e.target.checked ? '1' : '')} className="h-5 w-5 accent-[var(--color-brand)]" />
+        <input type="checkbox" checked={paed} onChange={(e) => update('paediatric', e.target.checked ? '1' : '')} className="h-6 w-6 shrink-0 accent-[var(--color-brand)]" />
       </label>
     </>
   );
@@ -93,7 +93,7 @@ export default function Catalogue({ category = null }) {
               className="field !rounded-full pl-12"
             />
           </label>
-          <button onClick={() => setSheet(true)} className="relative grid h-[3.25rem] w-[3.25rem] shrink-0 place-items-center rounded-full bg-ink text-white md:hidden" aria-label="Filters">
+          <button onClick={() => setSheet(true)} className="btn-ink relative grid h-[3.25rem] w-[3.25rem] shrink-0 place-items-center rounded-full text-white active:scale-95 md:hidden" aria-label="Filters">
             <FilterIcon />
             {activeFilters > 0 && <span className="absolute -right-0.5 -top-0.5 grid h-5 w-5 place-items-center rounded-full bg-coral font-mono text-[0.65rem]">{activeFilters}</span>}
           </button>
@@ -108,7 +108,7 @@ export default function Catalogue({ category = null }) {
           {q && <> for “<strong className="text-ink">{q}</strong>”</>}
         </p>
         {(q || activeFilters > 0) && (
-          <button onClick={() => router.replace(pathname, { scroll: false })} className="text-sm font-semibold text-brand">Clear all</button>
+          <button onClick={() => router.replace(pathname, { scroll: false })} className="-my-2 -mr-2 min-h-11 rounded-full px-3 text-sm font-semibold text-brand">Clear all</button>
         )}
       </div>
 
@@ -129,10 +129,10 @@ export default function Catalogue({ category = null }) {
             <div className="mx-auto h-1.5 w-10 rounded-full bg-line-2" />
             <div className="mt-3 flex items-center justify-between">
               <h2 className="display text-3xl">Filters</h2>
-              <button onClick={() => setSheet(false)} className="grid h-11 w-11 place-items-center rounded-full hover:bg-mist" aria-label="Close filters"><CloseIcon /></button>
+              <button onClick={() => setSheet(false)} className="grid h-11 w-11 place-items-center rounded-full bg-surface text-ink-2 shadow-[var(--shadow-clay-sm)] active:shadow-[var(--shadow-clay-pressed)]" aria-label="Close filters"><CloseIcon /></button>
             </div>
             <div className="mt-4">{FilterBody}</div>
-            <button onClick={() => setSheet(false)} className="btn btn-ink mt-6 w-full">Show {results.length} products</button>
+            <button onClick={() => setSheet(false)} className="btn btn-brand mt-6 w-full">Show {results.length} products</button>
           </div>
         </div>
       )}

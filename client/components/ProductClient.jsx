@@ -16,7 +16,7 @@ export function ZoomImage({ src, alt }) {
 
   return (
     <>
-      <button onClick={() => setOpen(true)} className="group block w-full overflow-hidden bg-surface sm:rounded-[1.5rem] sm:ring-1 sm:ring-line" aria-label="Enlarge brochure page">
+      <button onClick={() => setOpen(true)} className="group block w-full overflow-hidden bg-surface sm:rounded-[1.5rem] sm:shadow-[var(--shadow-clay)]" aria-label="Enlarge brochure page">
         <img src={src} alt={alt} width="1182" height="756" fetchPriority="high" className="w-full transition-transform duration-500 group-hover:scale-[1.02]" />
       </button>
       {open && (
@@ -64,7 +64,7 @@ export function FeedbackForm({ product }) {
         <div className="flex gap-1">
           {[1, 2, 3, 4, 5].map((n) => (
             <button key={n} type="button" onClick={() => { setRating(n); setStatus('idle'); }} aria-label={`${n} star${n > 1 ? 's' : ''}`} aria-pressed={rating === n}
-              className={`grid h-12 w-12 place-items-center rounded-xl transition-colors ${rating >= n ? 'text-coral' : 'text-line-2 hover:text-ink-3'}`}>
+              className={`grid h-12 w-12 place-items-center rounded-xl transition-colors ${rating >= n ? 'text-[#f0a92e]' : 'text-[#b9c8bd] hover:text-ink-3'}`}>
               <StarIcon />
             </button>
           ))}
@@ -77,7 +77,7 @@ export function FeedbackForm({ product }) {
         <input required value={form.phone} onChange={set('phone')} placeholder="Phone" className="field" aria-label="Phone" inputMode="tel" autoComplete="tel" />
       </div>
       <textarea value={form.message} onChange={set('message')} rows={3} placeholder="Clinical experience, patient response (optional)" className="field" aria-label="Comments" />
-      <button disabled={status === 'sending'} className="btn btn-ink w-full disabled:opacity-60 sm:w-auto">{status === 'sending' ? 'Sending…' : 'Submit feedback'}</button>
+      <button disabled={status === 'sending'} onClick={(e) => { if (!rating) { e.preventDefault(); setStatus('need-rating'); } }} className="btn btn-ink w-full disabled:opacity-60 sm:w-auto">{status === 'sending' ? 'Sending…' : 'Submit feedback'}</button>
       {status === 'error' && <p className="text-sm text-red-700">Couldn’t send right now — please call or WhatsApp us.</p>}
     </form>
   );
