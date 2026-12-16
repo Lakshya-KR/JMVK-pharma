@@ -22,13 +22,13 @@ export default function Footer() {
 
           <div className="grid grid-cols-2 gap-8 lg:contents">
             <div>
-              <h2 className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-white/50">Therapy areas</h2>
+              <h2 className="font-bold text-[0.68rem] uppercase tracking-[0.06em] text-white/50">Therapy areas</h2>
               <ul className="mt-4 space-y-2.5 text-sm">
                 {CATEGORIES.map((c) => <li key={c.id}><Link href={`/therapy/${c.id}`} className="hover:text-white">{c.short}</Link></li>)}
               </ul>
             </div>
             <div>
-              <h2 className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-white/50">Explore</h2>
+              <h2 className="font-bold text-[0.68rem] uppercase tracking-[0.06em] text-white/50">Explore</h2>
               <ul className="mt-4 space-y-2.5 text-sm">
                 <li><Link href="/products" className="hover:text-white">All products</Link></li>
                 <li><Link href="/compositions" className="hover:text-white">Salt index A–Z</Link></li>
@@ -42,7 +42,7 @@ export default function Footer() {
           </div>
 
           <address className="not-italic">
-            <h2 className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-white/50">Head office</h2>
+            <h2 className="font-bold text-[0.68rem] uppercase tracking-[0.06em] text-white/50">Head office</h2>
             <ul className="mt-4 space-y-3.5 text-sm">
               <li className="flex gap-3"><PinIcon className="mt-0.5 shrink-0 text-brand-bright" /><span>{a.street}, {a.locality} {a.postalCode}</span></li>
               {COMPANY.phones.map((p) => (

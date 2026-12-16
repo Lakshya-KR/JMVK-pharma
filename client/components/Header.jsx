@@ -47,23 +47,23 @@ export default function Header() {
 
   return (
     <>
-      <header className={`no-print sticky top-0 z-50 pt-[env(safe-area-inset-top)] transition-[background-color,box-shadow] duration-200 ${scrolled ? 'bg-paper/85 shadow-[0_1px_0_var(--color-line)] backdrop-blur-xl' : 'bg-paper'}`}>
+      <header className={`no-print sticky top-0 z-50 pt-[env(safe-area-inset-top)] transition-[background-color,box-shadow] duration-200 ${scrolled ? 'bg-paper/80 shadow-[0_10px_24px_-18px_rgb(30_72_50/.45)] backdrop-blur-xl' : 'bg-paper'}`}>
         <div className="wrap flex h-14 items-center gap-3 md:h-[4.5rem]">
           <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="JMVK Pharma — home">
-            <img src="/logo.svg" alt="" width="36" height="36" className="h-9 w-9 rounded-[0.7rem] shadow-[inset_0_0_0_1px_var(--color-line)]" />
+            <img src="/logo.svg" alt="" width="36" height="36" className="h-10 w-10 rounded-[0.9rem] bg-white p-0.5 shadow-[var(--shadow-clay-sm)]" />
             <span className="leading-none">
-              <span className="block font-brand text-[1.3rem] italic tracking-wide md:text-[1.45rem]">JMVK Pharma</span>
-              <span className="mt-0.5 hidden font-mono text-[0.58rem] uppercase tracking-[0.18em] text-brand sm:block">Caring · Committed · For life</span>
+              <span className="block font-brand text-[1.3rem] italic tracking-wide text-ink md:text-[1.45rem]">JMVK Pharma</span>
+              <span className="mt-0.5 hidden font-bold text-[0.58rem] uppercase tracking-[0.06em] text-brand sm:block">Caring · Committed · For life</span>
             </span>
           </Link>
 
-          <nav aria-label="Main" className="ml-6 hidden items-center gap-1 md:flex">
+          <nav aria-label="Main" className="ml-6 hidden items-center gap-1 rounded-full bg-mist p-1 shadow-[var(--shadow-clay-pressed)] md:flex">
             {NAV.map(([href, label]) => (
               <Link
                 key={href}
                 href={href}
                 aria-current={isActive(href) ? 'page' : undefined}
-                className={`whitespace-nowrap rounded-full px-3.5 py-2 text-[0.9rem] font-medium transition-colors ${isActive(href) ? 'bg-ink text-white' : 'text-ink-2 hover:text-ink'}`}
+                className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-[0.88rem] font-medium transition-colors ${isActive(href) ? 'bg-surface font-semibold text-brand-deep shadow-[var(--shadow-clay-sm)]' : 'text-ink-2 hover:text-ink'}`}
               >
                 {label}
               </Link>
@@ -72,17 +72,17 @@ export default function Header() {
 
           <button
             onClick={show}
-            className="ml-auto hidden h-11 w-64 items-center gap-2.5 rounded-full bg-surface px-4 text-left text-sm text-ink-3 shadow-[inset_0_0_0_1px_var(--color-line)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--color-ink-3)] lg:flex"
+            className="ml-auto hidden h-11 w-64 items-center gap-2.5 rounded-full bg-mist px-4 text-left text-sm text-ink-3 shadow-[var(--shadow-clay-pressed)] lg:flex"
           >
             <SearchIcon width="18" height="18" />
             <span className="flex-1">Search brand or salt…</span>
-            <kbd className="rounded-md bg-mist px-1.5 py-0.5 font-mono text-[0.65rem] text-ink-2">⌘K</kbd>
+            <kbd className="rounded-md bg-surface px-1.5 py-0.5 font-mono text-[0.65rem] text-ink-2 shadow-[var(--shadow-clay-sm)]">/</kbd>
           </button>
 
-          <button onClick={show} className="ml-auto grid h-11 w-11 place-items-center rounded-full bg-surface shadow-[inset_0_0_0_1px_var(--color-line)] lg:hidden" aria-label="Search products">
+          <button onClick={show} className="ml-auto grid h-11 w-11 place-items-center rounded-full bg-surface text-ink shadow-[var(--shadow-clay-sm)] active:shadow-[var(--shadow-clay-pressed)] lg:hidden" aria-label="Search products">
             <SearchIcon />
           </button>
-          <a href={`tel:${COMPANY.phones[0].replace(/\s/g, '')}`} className="grid h-11 w-11 place-items-center rounded-full bg-ink text-white md:hidden" aria-label={`Call ${COMPANY.phones[0]}`}>
+          <a href={`tel:${COMPANY.phones[0].replace(/\s/g, '')}`} className="btn-brand grid h-11 w-11 place-items-center rounded-full text-white md:hidden" aria-label={`Call ${COMPANY.phones[0]}`}>
             <PhoneIcon />
           </a>
           <Link href="/contact" className="btn btn-brand btn-sm hidden md:inline-flex">Request samples</Link>

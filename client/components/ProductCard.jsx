@@ -13,8 +13,8 @@ export function FormTag({ form }) {
 export default function ProductCard({ product: p, priority = false }) {
   const cat = categoryById[p.category];
   return (
-    <article className="group card relative flex min-w-0 gap-3.5 p-2.5 transition-[box-shadow,transform] duration-300 hover:shadow-[var(--shadow-lift)] sm:flex-col sm:gap-0 sm:p-0 sm:hover:-translate-y-0.5">
-      <div className="relative w-[8.5rem] shrink-0 self-start overflow-hidden rounded-[0.7rem] bg-mist sm:w-full sm:rounded-b-none sm:rounded-t-[var(--radius-card)]">
+    <article className="group card relative flex min-w-0 gap-3.5 p-2.5 transition-[box-shadow,transform] duration-300 hover:shadow-[var(--shadow-lift)] sm:flex-col sm:p-2.5 sm:gap-0 sm:hover:-translate-y-0.5">
+      <div className="relative w-[8.5rem] shrink-0 self-start overflow-hidden rounded-[1rem] bg-white shadow-[var(--shadow-clay-pressed)] sm:w-full sm:rounded-[1.15rem]">
         <img
           src={thumbFor(p)}
           alt={`${p.name} ${p.form} — ${p.generic}`}
@@ -27,13 +27,13 @@ export default function ProductCard({ product: p, priority = false }) {
         {p.paediatric && <span className="tag absolute left-2 top-2 hidden bg-coral text-white sm:inline-flex">Paediatric</span>}
       </div>
 
-      <div className="flex min-w-0 flex-1 flex-col py-1 pr-1 sm:p-5">
+      <div className="flex min-w-0 flex-1 flex-col py-1 pr-1 sm:px-2.5 sm:pb-2.5 sm:pt-4">
         <div className="flex flex-wrap items-center gap-1.5">
           <FormTag form={p.form} />
           {p.paediatric && <span className="tag bg-coral-soft text-coral sm:hidden">Paed</span>}
           <span className="hidden truncate text-xs text-ink-3 sm:inline">{cat.short}</span>
         </div>
-        <h3 className="mt-1.5 text-[1.05rem] font-semibold leading-tight tracking-tight sm:mt-3 sm:font-display sm:text-[1.65rem] sm:font-normal">
+        <h3 className="mt-1.5 text-[1.05rem] font-bold leading-tight tracking-[-0.015em] sm:mt-3 sm:font-display sm:text-[1.4rem] sm:tracking-[-0.025em]">
           <Link href={`/products/${p.slug}`} className="after:absolute after:inset-0">{p.name}</Link>
         </h3>
 

@@ -20,7 +20,7 @@ export default function BrochurePage() {
       <Breadcrumbs items={[['Home', '/'], ['Brochure', '/brochure']]} />
       <header className="mt-5 max-w-2xl md:mt-8">
         <p className="kicker">Visual aid · 2026 edition</p>
-        <h1 className="display mt-2 text-[2.9rem] md:text-7xl">Product brochure</h1>
+        <h1 className="display mt-2 text-[2.38rem] md:text-6xl">Product brochure</h1>
         <p className="mt-3 text-ink-2 md:mt-5 md:text-lg">All {PAGES.length} product detail pages. Tap any page to present it full-screen — swipe to turn.</p>
       </header>
       <BrochureViewer pages={PAGES} />

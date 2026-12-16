@@ -4,6 +4,7 @@ import SearchTrigger from '@/components/SearchTrigger';
 import { ArrowRight, BookIcon, FlaskIcon, PhoneIcon, ShieldIcon, WhatsAppIcon } from '@/components/Icons';
 import { CATEGORIES, COMPANY, DOSAGE_FORMS, PRODUCTS, ingredientIndex, productBySlug, thumbFor } from '@/lib/products';
 import { pageMeta } from '@/lib/site';
+import CategoryIcon from '@/components/CategoryIcon';
 
 export const metadata = {
   ...pageMeta({
@@ -33,7 +34,7 @@ export default function Home() {
         <div className="wrap grid grid-cols-1 items-center gap-10 pb-12 pt-8 md:pb-20 md:pt-16 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:pb-28">
           <div className="min-w-0">
             <p className="kicker">Product catalogue · 2026</p>
-            <h1 className="display mt-4 text-[3.1rem] min-[400px]:text-[3.5rem] sm:text-7xl lg:text-[5.4rem]">
+            <h1 className="display mt-4 text-[2.54rem] min-[400px]:text-[2.87rem] sm:text-6xl lg:text-[4.43rem]">
               Every brand.<br />Every salt.<br />
               <em className="text-brand">One search.</em>
             </h1>
@@ -49,29 +50,29 @@ export default function Home() {
           {/* Visual: fanned brochure pages */}
           <div className="relative mx-auto aspect-[5/4] w-full max-w-[34rem]" aria-hidden="true">
             <img src={thumbFor(productBySlug['budrite-0-5-budesonide-respules'])} alt="" width="560" height="358" fetchPriority="high"
-              className="absolute right-0 top-[4%] w-[76%] rotate-[5deg] rounded-xl shadow-[var(--shadow-lift)] ring-4 ring-white sm:rounded-2xl" />
+              className="absolute right-0 top-[4%] w-[76%] rotate-[5deg] rounded-2xl shadow-[var(--shadow-lift)] ring-[6px] ring-white sm:rounded-3xl" />
             <img src={thumbFor(productBySlug['vintipod-o-cefpodoxime-ofloxacin-tablets'])} alt="" width="560" height="358"
-              className="absolute bottom-[8%] left-0 w-[72%] -rotate-[4deg] rounded-xl shadow-[var(--shadow-lift)] ring-4 ring-white sm:rounded-2xl" />
-            <div className="absolute bottom-0 right-[4%] rounded-2xl bg-ink px-4 py-3 text-white shadow-[var(--shadow-lift)] sm:px-5 sm:py-4">
-              <p className="display text-4xl sm:text-5xl">{PRODUCTS.length}</p>
-              <p className="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-white/60">brands · full composition</p>
+              className="absolute bottom-[8%] left-0 w-[72%] -rotate-[4deg] rounded-2xl shadow-[var(--shadow-lift)] ring-[6px] ring-white sm:rounded-3xl" />
+            <div className="btn-brand absolute bottom-0 right-[4%] rounded-[1.4rem] px-4 py-3 text-white sm:px-5 sm:py-4">
+              <p className="display text-[2.1rem] sm:text-4xl">{PRODUCTS.length}</p>
+              <p className="font-bold text-[0.6rem] uppercase tracking-[0.06em] text-white/80">brands · full composition</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* ── Numbers ── */}
-      <section className="border-y border-line bg-surface">
-        <dl className="wrap grid grid-cols-2 md:grid-cols-4">
+      <section className="wrap">
+        <dl className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
           {[
             [PRODUCTS.length, 'Brands'],
             [CATEGORIES.length, 'Therapy areas'],
             [DOSAGE_FORMS.length, 'Dosage forms'],
             [ingredientIndex.length, 'Molecules'],
           ].map(([n, l], i) => (
-            <div key={l} className={`flex flex-col py-5 md:py-8 ${i % 2 ? 'pl-5 md:pl-8' : 'md:pl-8'} ${i > 0 ? 'md:border-l md:border-line' : ''} ${i % 2 ? 'border-l border-line' : ''} ${i > 1 ? 'border-t border-line md:border-t-0' : ''}`}>
-              <dt className="order-2 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-ink-3">{l}</dt>
-              <dd className="display order-1 text-[2.6rem] md:text-6xl">{n}</dd>
+            <div key={l} className="card flex flex-col px-5 py-4 md:px-7 md:py-6">
+              <dt className="order-2 font-bold text-[0.68rem] uppercase tracking-[0.06em] text-ink-3">{l}</dt>
+              <dd className="display order-1 text-[2.13rem] md:text-5xl">{n}</dd>
             </div>
           ))}
         </dl>
@@ -82,18 +83,18 @@ export default function Home() {
         <div className="wrap flex items-end justify-between gap-4">
           <div>
             <p className="kicker">Browse by therapy</p>
-            <h2 className="display mt-2 text-[2.4rem] md:text-6xl">Therapy areas</h2>
+            <h2 className="display mt-2 text-[1.97rem] md:text-5xl">Therapy areas</h2>
           </div>
           <Link href="/products" className="hidden items-center gap-1.5 font-semibold text-brand sm:inline-flex">All products <ArrowRight /></Link>
         </div>
-        <ul className="no-scrollbar wrap mt-7 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 md:mt-10 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible">
+        <ul className="no-scrollbar wrap mt-7 -my-3 flex snap-x snap-mandatory scroll-px-[1.125rem] gap-4 overflow-x-auto py-5 md:mt-10 md:py-3 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible">
           {CATEGORIES.map((c) => {
             const count = PRODUCTS.filter((p) => p.category === c.id).length;
             return (
               <li key={c.id} className="w-[72%] shrink-0 snap-start min-[480px]:w-[45%] md:w-auto">
                 <Link href={`/therapy/${c.id}`} className="card flex h-full flex-col p-5 transition-shadow hover:shadow-[var(--shadow-lift)] md:p-6">
                   <span className="flex items-start justify-between">
-                    <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-soft text-xl" aria-hidden="true">{c.icon}</span>
+                    <CategoryIcon id={c.id} />
                     <span className="font-mono text-xs text-ink-3">{String(count).padStart(2, '0')}</span>
                   </span>
                   <span className="mt-6 block text-lg font-semibold leading-snug tracking-tight">{c.name}</span>
@@ -108,7 +109,7 @@ export default function Home() {
       {/* ── Featured ── */}
       <section className="wrap pt-14 md:pt-24">
         <p className="kicker">Spotlight</p>
-        <h2 className="display mt-2 text-[2.4rem] md:text-6xl">Featured formulations</h2>
+        <h2 className="display mt-2 text-[1.97rem] md:text-5xl">Featured formulations</h2>
         <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 md:mt-10 lg:grid-cols-3 lg:gap-6">
           {FEATURED.map((p) => <ProductCard key={p.slug} product={p} />)}
         </div>
@@ -123,8 +124,8 @@ export default function Home() {
             [BookIcon, 'Digital visual aid', 'The full brochure, page by page — swipe through it on any phone.'],
             [ShieldIcon, 'For professionals', 'Clear indications and pack details for prescribers, chemists and partners.'],
           ].map(([Icon, t, d]) => (
-            <div key={t} className="flex gap-4 rounded-[var(--radius-card)] bg-mist p-5 sm:block md:p-7">
-              <Icon className="shrink-0 text-brand" width="26" height="26" />
+            <div key={t} className="card flex gap-4 p-5 sm:block md:p-7">
+              <span className="clay-icon"><Icon width="24" height="24" /></span>
               <div>
                 <h3 className="font-semibold tracking-tight sm:mt-5 sm:text-lg">{t}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-ink-2">{d}</p>
@@ -136,21 +137,21 @@ export default function Home() {
 
       {/* ── Brochure CTA ── */}
       <section className="wrap pt-14 md:pt-24">
-        <div className="relative overflow-hidden rounded-[1.75rem] bg-ink px-6 py-10 text-white md:rounded-[2.25rem] md:px-14 md:py-16">
+        <div className="relative overflow-hidden rounded-[2rem] bg-[linear-gradient(150deg,#1f5a3e,#12301f)] px-6 py-10 text-white shadow-[14px_22px_40px_-16px_rgb(18_48_31/.6),inset_-6px_-8px_16px_rgb(0_0_0/.25),inset_6px_6px_14px_rgb(255_255_255/.12)] md:rounded-[2.5rem] md:px-14 md:py-16">
           <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-brand-bright/25 blur-3xl" aria-hidden="true" />
           <div className="relative grid items-center gap-10 lg:grid-cols-2">
             <div>
-              <p className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-brand-bright">Visual aid · 2026</p>
-              <h2 className="display mt-3 text-[2.5rem] md:text-6xl">Flip through the <em>complete</em> brochure</h2>
+              <p className="font-bold text-[0.68rem] uppercase tracking-[0.06em] text-brand-bright">Visual aid · 2026</p>
+              <h2 className="display mt-3 text-[2.05rem] md:text-5xl">Flip through the <em>complete</em> brochure</h2>
               <p className="mt-4 max-w-md text-white/65">All {PRODUCTS.length} product pages — swipe on your phone, or present full-screen during detailing.</p>
               <div className="mt-8 flex flex-col gap-3 min-[420px]:flex-row">
-                <Link href="/brochure" className="btn bg-white text-ink hover:bg-brand-soft">Open brochure <ArrowRight /></Link>
+                <Link href="/brochure" className="btn btn-line">Open brochure <ArrowRight /></Link>
                 <a href="/jmvk-pharma-product-brochure-2026.pdf" download className="btn bg-white/10 text-white hover:bg-white/20">Download PDF</a>
               </div>
             </div>
             <div className="grid grid-cols-3 gap-2 md:gap-3" aria-hidden="true">
               {[1, 20, 36, 26, 41, 5].map((n) => (
-                <img key={n} src={`/brochure/thumb/page-${String(n).padStart(2, '0')}.webp`} alt="" loading="lazy" width="560" height="358" className="rounded-lg ring-1 ring-white/10" />
+                <img key={n} src={`/brochure/thumb/page-${String(n).padStart(2, '0')}.webp`} alt="" loading="lazy" width="560" height="358" className="rounded-xl ring-2 ring-white/15" />
               ))}
             </div>
           </div>
@@ -161,7 +162,7 @@ export default function Home() {
       <section className="wrap pt-14 md:pt-24">
         <div className="card flex flex-col gap-5 p-6 md:flex-row md:items-center md:justify-between md:p-10">
           <div>
-            <h2 className="display text-[2rem] md:text-5xl">Need samples or literature?</h2>
+            <h2 className="display text-[1.64rem] md:text-4xl">Need samples or literature?</h2>
             <p className="mt-2 text-ink-2">Talk to our team — we usually reply the same working day.</p>
           </div>
           <div className="grid grid-cols-2 gap-2 md:flex">

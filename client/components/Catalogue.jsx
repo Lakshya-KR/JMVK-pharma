@@ -6,6 +6,7 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import ProductCard from './ProductCard';
 import { CloseIcon, FilterIcon, SearchIcon } from './Icons';
 import { CATEGORIES, DOSAGE_FORMS, PRODUCTS, searchProducts } from '@/lib/products';
+import CategoryIcon from './CategoryIcon';
 
 export function ProductGrid({ products }) {
   return (
@@ -19,11 +20,11 @@ export function TherapyTabs({ current }) {
   const params = useSearchParams();
   const qs = params?.toString() ? `?${params.toString()}` : '';
   return (
-    <nav aria-label="Therapy areas" className="no-scrollbar -mx-[1.125rem] flex gap-2 overflow-x-auto px-[1.125rem] sm:mx-0 sm:flex-wrap sm:px-0">
+    <nav aria-label="Therapy areas" className="no-scrollbar -mx-[1.125rem] -my-3 flex gap-2.5 overflow-x-auto px-[1.125rem] py-3 sm:mx-0 sm:flex-wrap sm:px-0">
       <Link href={`/products${qs}`} aria-current={!current ? 'page' : undefined} className="chip shrink-0">All</Link>
       {CATEGORIES.map((c) => (
         <Link key={c.id} href={`/therapy/${c.id}${qs}`} aria-current={current === c.id ? 'page' : undefined} className="chip shrink-0">
-          <span aria-hidden="true">{c.icon}</span>{c.short}
+          <CategoryIcon id={c.id} size="sm" className="-ml-2 !h-6 !w-6" />{c.short}
         </Link>
       ))}
     </nav>

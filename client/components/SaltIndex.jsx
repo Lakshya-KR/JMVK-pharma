@@ -26,7 +26,7 @@ export default function SaltIndex() {
           <SearchIcon className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-3" />
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filter molecules…" className="field !rounded-full pl-12" />
         </label>
-        <nav aria-label="Alphabet" className="no-scrollbar mt-3 flex gap-1.5 overflow-x-auto">
+        <nav aria-label="Alphabet" className="no-scrollbar -mx-2 mt-1 flex gap-2 overflow-x-auto px-2 py-3">
           {groups.map(([k]) => (
             <a key={k} href={`#letter-${k}`} className="grid h-9 min-w-9 shrink-0 place-items-center rounded-lg bg-surface font-mono text-sm ring-1 ring-line hover:ring-ink-3">{k}</a>
           ))}
@@ -36,7 +36,7 @@ export default function SaltIndex() {
       <div className="mt-6 space-y-10">
         {groups.map(([k, items]) => (
           <section key={k} id={`letter-${k}`} className="scroll-mt-44">
-            <h2 className="display border-b border-line pb-2 text-5xl text-brand">{k}</h2>
+            <h2 className="display border-b border-line pb-2 text-4xl text-brand">{k}</h2>
             <ul className="mt-2 divide-y divide-line md:mt-4 md:grid md:grid-cols-2 md:gap-3 md:divide-y-0 lg:grid-cols-3">
               {items.map((i) => (
                 <li key={i.slug} className="py-3 md:card md:p-4">

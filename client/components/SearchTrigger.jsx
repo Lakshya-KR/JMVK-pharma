@@ -17,7 +17,7 @@ export default function SearchTrigger({ chips = [] }) {
         <span className="btn btn-brand btn-sm hidden min-[380px]:inline-flex md:min-h-12 md:px-6">Search</span>
       </button>
       {chips.length > 0 && (
-        <div className="no-scrollbar -mx-[1.125rem] mt-4 flex gap-2 overflow-x-auto px-[1.125rem] sm:mx-0 sm:flex-wrap sm:px-0">
+        <div className="no-scrollbar -mx-[1.125rem] mt-2 flex gap-2.5 overflow-x-auto px-[1.125rem] py-3 sm:mx-0 sm:flex-wrap sm:px-0">
           {chips.map((c) => (
             <Link key={c} href={`/products?q=${encodeURIComponent(c)}`} className="chip shrink-0">{c}</Link>
           ))}

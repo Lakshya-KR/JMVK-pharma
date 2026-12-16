@@ -19,7 +19,7 @@ export default function ProductsPage() {
       <Breadcrumbs items={[['Home', '/'], ['Products', '/products']]} />
       <header className="mt-5 max-w-3xl md:mt-8">
         <p className="kicker">Catalogue</p>
-        <h1 className="display mt-2 text-[2.9rem] md:text-7xl">All products</h1>
+        <h1 className="display mt-2 text-[2.38rem] md:text-6xl">All products</h1>
         <p className="mt-3 text-ink-2 md:mt-5 md:text-lg">
           {PRODUCTS.length} brands — search by brand, salt or indication. Every product lists its full composition and strength.
         </p>

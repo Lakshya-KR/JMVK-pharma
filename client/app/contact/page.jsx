@@ -21,7 +21,7 @@ export default function ContactPage() {
       <Breadcrumbs items={[['Home', '/'], ['Contact', '/contact']]} />
       <header className="mt-5 max-w-2xl md:mt-8">
         <p className="kicker">Get in touch</p>
-        <h1 className="display mt-2 text-[2.9rem] md:text-7xl">Samples, literature & distribution</h1>
+        <h1 className="display mt-2 text-[2.38rem] md:text-6xl">Samples, literature & distribution</h1>
       </header>
 
       {/* Quick actions first on phones */}

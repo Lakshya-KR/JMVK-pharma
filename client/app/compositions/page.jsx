@@ -17,7 +17,7 @@ export default function CompositionsPage() {
       <Breadcrumbs items={[['Home', '/'], ['Salt index', '/compositions']]} />
       <header className="mt-5 max-w-2xl md:mt-8">
         <p className="kicker">Search by salt</p>
-        <h1 className="display mt-2 text-[2.9rem] md:text-7xl">Salt index A–Z</h1>
+        <h1 className="display mt-2 text-[2.38rem] md:text-6xl">Salt index A–Z</h1>
         <p className="mt-3 text-ink-2 md:mt-5 md:text-lg">Every molecule in our portfolio and the brands that contain it — {ingredientIndex.length} ingredients indexed.</p>
       </header>
       <SaltIndex />

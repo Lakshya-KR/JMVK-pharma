@@ -8,7 +8,7 @@ export default function RegisterPage() {
     <div className="wrap py-10">
       <div className="mx-auto w-full max-w-xl">
         <p className="kicker text-center">Partners</p>
-        <h1 className="display mt-2 text-center text-5xl">Create an account</h1>
+        <h1 className="display mt-2 text-center text-4xl">Create an account</h1>
         <div className="card mt-8 p-6 md:p-8"><RegisterForm /></div>
       </div>
     </div>

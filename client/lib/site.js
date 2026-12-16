@@ -8,17 +8,30 @@ export const abs = (path) => `${SITE_URL}${path}`;
 
 export const clip = (s, n = 158) => (s.length <= n ? s : `${s.slice(0, n - 1).replace(/\s+\S*$/, '')}…`);
 
-export function pageMeta({ title, description, path, image, type = 'website', noindex = false }) {
-  const ogImage = image || '/og-image.jpg';
+export function pageMeta({ title, description, path, image, imageAlt, imageSize, type = 'website', noindex = false }) {
+  const ogImage = { url: image || '/og-image.jpg', ...(imageSize || (image ? {} : { width: 1200, height: 630 })), ...(imageAlt ? { alt: imageAlt } : {}) };
   return {
     title,
     description,
     alternates: path ? { canonical: path } : undefined,
     robots: noindex ? { index: false, follow: true } : undefined,
-    openGraph: { title, description, url: path, type, siteName: SITE_NAME, locale: 'en_IN', images: [{ url: ogImage }] },
+    openGraph: { title, description, url: path, type, siteName: SITE_NAME, locale: 'en_IN', images: [ogImage] },
     twitter: { card: 'summary_large_image', title, description, images: [ogImage] },
   };
 }
+
+// Search Console / Bing Webmaster ownership tags, emitted only when the env vars are set.
+export const verificationMeta = (() => {
+  const google = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+  const bing = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION;
+  const yandex = process.env.NEXT_PUBLIC_YANDEX_VERIFICATION;
+  if (!google && !bing && !yandex) return undefined;
+  return {
+    ...(google ? { google } : {}),
+    ...(yandex ? { yandex } : {}),
+    ...(bing ? { other: { 'msvalidate.01': bing } } : {}),
+  };
+})();
 
 export const organizationLd = {
   '@type': 'Organization',

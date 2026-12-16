@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { categoryById, compositionText, imageFor, thumbFor } from '@/lib/products';
+import { Play } from 'lucide-react';
 import { ChevronLeft, ChevronRight, CloseIcon, DownloadIcon } from './Icons';
 
 function Presenter({ pages, start, onClose }) {
@@ -48,7 +49,7 @@ function Presenter({ pages, start, onClose }) {
         <button onClick={prev} aria-label="Previous page" className="absolute left-2 top-1/2 hidden -translate-y-1/2 rounded-full bg-white/10 p-3 hover:bg-white/25 sm:block"><ChevronLeft /></button>
         <button onClick={next} aria-label="Next page" className="absolute right-2 top-1/2 hidden -translate-y-1/2 rounded-full bg-white/10 p-3 hover:bg-white/25 sm:block"><ChevronRight /></button>
       </div>
-      <p className="py-2 text-center font-mono text-[0.65rem] uppercase tracking-[0.12em] text-white/40 sm:hidden">Swipe to turn pages · rotate for full screen</p>
+      <p className="py-2 text-center font-bold text-[0.65rem] uppercase tracking-[0.06em] text-white/40 sm:hidden">Swipe to turn pages · rotate for full screen</p>
       <div ref={strip} className="no-scrollbar flex gap-2 overflow-x-auto px-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
         {pages.map((x, n) => (
           <button key={x.slug} onClick={() => setI(n)} aria-label={`Go to ${x.name}`}
@@ -67,7 +68,7 @@ export default function BrochureViewer({ pages }) {
   return (
     <>
       <div className="mt-6 flex flex-col gap-2 min-[420px]:flex-row md:mt-8">
-        <button onClick={() => setPresent(0)} className="btn btn-brand">▶ Present full-screen</button>
+        <button onClick={() => setPresent(0)} className="btn btn-brand"><Play size={16} strokeWidth={2.4} fill="currentColor" aria-hidden="true" /> Present full-screen</button>
         <a href="/jmvk-pharma-product-brochure-2026.pdf" download className="btn btn-line"><DownloadIcon /> Download PDF · 4.7 MB</a>
       </div>
 

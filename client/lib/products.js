@@ -21,15 +21,15 @@ export const COMPANY = {
 };
 
 export const CATEGORIES = [
-  { id: 'respiratory', name: 'Respiratory & Allergy', short: 'Respiratory', icon: '🫁', blurb: 'Nebulisation respules, cough syrups, paediatric drops and anti-allergic tablets.' },
-  { id: 'anti-infective', name: 'Anti-Infectives', short: 'Anti-Infectives', icon: '🛡️', blurb: 'Cephalosporins, amoxicillin-clavulanate and fluoroquinolone combinations.' },
-  { id: 'gastro', name: 'Gastro & Digestive Care', short: 'Gastro', icon: '🌿', blurb: 'PPIs, digestive enzymes, anti-flatulents, probiotics and anti-diarrhoeals.' },
-  { id: 'pain', name: 'Pain & Musculoskeletal', short: 'Pain Care', icon: '💪', blurb: 'NSAID combinations, muscle relaxants, antispasmodics and paediatric antipyretics.' },
-  { id: 'nutrition', name: 'Vitamins, Minerals & Haematinics', short: 'Nutrition', icon: '💊', blurb: 'Iron, calcium, vitamin D3, B-complex, multivitamins and neuro-nutrients.' },
-  { id: 'liver', name: 'Liver Care', short: 'Liver', icon: '🍃', blurb: 'Hepatoprotective tablets and liver stimulant syrup.' },
-  { id: 'urology', name: 'Kidney & Urinary Care', short: 'Urology', icon: '💧', blurb: 'Urinary alkaliser for kidney stone and urinary tract infection.' },
-  { id: 'derma', name: 'Wound & Skin Care', short: 'Skin Care', icon: '🩹', blurb: 'Topical antibacterial ointment for surgical wounds and burns.' },
-  { id: 'ent', name: 'ENT & Nasal Care', short: 'ENT', icon: '👃', blurb: 'Saline nasal spray safe from neonates onwards.' },
+  { id: 'respiratory', name: 'Respiratory & Allergy', short: 'Respiratory', blurb: 'Nebulisation respules, cough syrups, paediatric drops and anti-allergic tablets.' },
+  { id: 'anti-infective', name: 'Anti-Infectives', short: 'Anti-Infectives', blurb: 'Cephalosporins, amoxicillin-clavulanate and fluoroquinolone combinations.' },
+  { id: 'gastro', name: 'Gastro & Digestive Care', short: 'Gastro', blurb: 'PPIs, digestive enzymes, anti-flatulents, probiotics and anti-diarrhoeals.' },
+  { id: 'pain', name: 'Pain & Musculoskeletal', short: 'Pain Care', blurb: 'NSAID combinations, muscle relaxants, antispasmodics and paediatric antipyretics.' },
+  { id: 'nutrition', name: 'Vitamins, Minerals & Haematinics', short: 'Nutrition', blurb: 'Iron, calcium, vitamin D3, B-complex, multivitamins and neuro-nutrients.' },
+  { id: 'liver', name: 'Liver Care', short: 'Liver', blurb: 'Hepatoprotective tablets and liver stimulant syrup.' },
+  { id: 'urology', name: 'Kidney & Urinary Care', short: 'Urology', blurb: 'Urinary alkaliser for kidney stone and urinary tract infection.' },
+  { id: 'derma', name: 'Wound & Skin Care', short: 'Skin Care', blurb: 'Topical antibacterial ointment for surgical wounds and burns.' },
+  { id: 'ent', name: 'ENT & Nasal Care', short: 'ENT', blurb: 'Saline nasal spray safe from neonates onwards.' },
 ];
 
 export const DOSAGE_FORMS = [
@@ -37,11 +37,21 @@ export const DOSAGE_FORMS = [
   'Oral Solution', 'Respules', 'Nasal Spray', 'Ointment',
 ];
 
+// Date the catalogue data below was last checked against the brochure.
+// Bump it whenever a product is added or changed: it feeds the sitemap
+// `lastModified`, the product pages' `lastReviewed` and llms.txt.
+export const CATALOGUE_UPDATED = '2026-12-16';
+
 const P = (data) => ({
   paediatric: false,
   highlights: [],
   indications: [],
   marketedBy: 'Biovintis Pharma Pvt Ltd',
+  // Genuine, moderated reviews only. Each entry:
+  //   { author: 'Dr. A. Sharma', role: 'Paediatrician', rating: 5, body: '...', date: 'YYYY-MM-DD' }
+  // Leave empty until real reviews exist: star ratings and Review JSON-LD are
+  // rendered only from these entries, never invented.
+  reviews: [],
   ...data,
 });
 

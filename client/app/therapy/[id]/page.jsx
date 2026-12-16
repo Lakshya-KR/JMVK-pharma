@@ -6,6 +6,7 @@ import QuickReference from '@/components/QuickReference';
 import JsonLd from '@/components/JsonLd';
 import { CATEGORIES, PRODUCTS, categoryById } from '@/lib/products';
 import { breadcrumbLd, clip, graph, itemListLd, pageMeta } from '@/lib/site';
+import CategoryIcon from '@/components/CategoryIcon';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => CATEGORIES.map((c) => ({ id: c.id }));
@@ -34,8 +35,8 @@ export default async function TherapyPage({ params }) {
       <JsonLd data={graph(breadcrumbLd(crumbs), itemListLd(c.name, list))} />
       <Breadcrumbs items={crumbs} />
       <header className="mt-5 max-w-3xl md:mt-8">
-        <p className="kicker">Therapy area · {list.length} products</p>
-        <h1 className="display mt-2 text-[2.6rem] md:text-7xl">{c.name}</h1>
+        <div className="flex items-center gap-3"><CategoryIcon id={c.id} size="lg" /><p className="kicker">Therapy area · {list.length} products</p></div>
+        <h1 className="display mt-4 text-[2.13rem] md:text-6xl">{c.name}</h1>
         <p className="mt-3 text-ink-2 md:mt-5 md:text-lg">{c.blurb}</p>
       </header>
       <div className="mt-6 md:mt-8">

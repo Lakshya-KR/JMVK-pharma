@@ -7,6 +7,7 @@ import { FeedbackForm, ZoomImage } from '@/components/ProductClient';
 import { CheckIcon, PhoneIcon, WhatsAppIcon } from '@/components/Icons';
 import { COMPANY, PRODUCTS, categoryById, imageFor, ingredientIndex, ingredientKey, productBySlug } from '@/lib/products';
 import { breadcrumbLd, clip, drugLd, graph, pageMeta } from '@/lib/site';
+import CategoryIcon from '@/components/CategoryIcon';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => PRODUCTS.map((p) => ({ slug: p.slug }));
@@ -59,7 +60,7 @@ export default async function ProductPage({ params }) {
         {/* Image: full-bleed on phones */}
         <div className="-mx-[1.125rem] sm:mx-0 lg:sticky lg:top-28 lg:self-start">
           <ZoomImage src={imageFor(p)} alt={`${p.name} ${p.form} — ${p.generic}`} />
-          <p className="mt-2.5 px-[1.125rem] text-center font-mono text-[0.68rem] uppercase tracking-[0.1em] text-ink-3 sm:px-0">
+          <p className="mt-2.5 px-[1.125rem] text-center font-bold text-[0.68rem] uppercase tracking-[0.06em] text-ink-3 sm:px-0">
             Brochure page {String(p.page).padStart(2, '0')} · tap to zoom · <Link href={`/brochure#page-${p.page}`} className="text-brand">open brochure</Link>
           </p>
         </div>
@@ -70,15 +71,15 @@ export default async function ProductPage({ params }) {
             {p.paediatric && <span className="tag bg-coral-soft text-coral">Paediatric</span>}
             {p.flavour && <span className="tag bg-mist text-ink-2">{p.flavour}</span>}
           </div>
-          <h1 className="display mt-3 text-[3.2rem] md:text-7xl">{p.name}</h1>
+          <h1 className="display mt-3 text-[2.62rem] md:text-6xl">{p.name}</h1>
           <p className="mt-2 text-[1.0625rem] leading-snug text-ink-2 md:text-lg">{p.generic}</p>
-          <Link href={`/therapy/${cat.id}`} className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">{cat.icon} {cat.name}</Link>
+          <Link href={`/therapy/${cat.id}`} className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand"><CategoryIcon id={cat.id} size="sm" /> {cat.name}</Link>
 
           {/* Composition */}
           <section className="mt-7 overflow-hidden rounded-[var(--radius-card)] bg-surface ring-1 ring-line" aria-labelledby="composition">
             <div className="flex items-baseline justify-between gap-3 bg-ink px-4 py-3 text-white md:px-5">
               <h2 id="composition" className="font-semibold">Composition</h2>
-              <span className="text-right font-mono text-[0.65rem] uppercase tracking-[0.08em] text-white/60">{p.per}</span>
+              <span className="text-right font-bold text-[0.65rem] uppercase tracking-[0.06em] text-white/60">{p.per}</span>
             </div>
             <dl className="divide-y divide-line">
               {p.composition.map((c) => (
@@ -117,7 +118,7 @@ export default async function ProductPage({ params }) {
           <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] bg-line ring-1 ring-line">
             {facts.map(([k, v]) => (
               <div key={k} className="bg-surface p-4">
-                <dt className="font-mono text-[0.62rem] uppercase tracking-[0.12em] text-ink-3">{k}</dt>
+                <dt className="font-bold text-[0.62rem] uppercase tracking-[0.06em] text-ink-3">{k}</dt>
                 <dd className="mt-1 text-[0.95rem] font-semibold leading-snug">{v}</dd>
               </div>
             ))}
@@ -149,7 +150,7 @@ export default async function ProductPage({ params }) {
         <div className="card grid gap-6 p-5 md:grid-cols-[1fr_1.6fr] md:gap-10 md:p-10">
           <div>
             <p className="kicker">Doctors’ feedback</p>
-            <h2 id="feedback" className="display mt-2 text-[2.2rem] md:text-5xl">Rate {p.name}</h2>
+            <h2 id="feedback" className="display mt-2 text-[1.8rem] md:text-4xl">Rate {p.name}</h2>
             <p className="mt-2 text-ink-2">Prescribed {p.name}? Share your rating and experience directly with our medical team.</p>
           </div>
           <FeedbackForm product={p} />
@@ -158,7 +159,7 @@ export default async function ProductPage({ params }) {
 
       {related.length > 0 && (
         <section className="wrap mt-14 md:mt-20">
-          <h2 className="display text-[2.2rem] md:text-5xl">Related products</h2>
+          <h2 className="display text-[1.8rem] md:text-4xl">Related products</h2>
           <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             {related.map((r) => <ProductCard key={r.slug} product={r} />)}
           </div>
@@ -166,8 +167,8 @@ export default async function ProductPage({ params }) {
       )}
 
       {/* Sticky actions (phones), sits above the tab bar */}
-      <div className="no-print fixed inset-x-0 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-30 border-t border-line bg-paper/92 px-3 py-2.5 backdrop-blur-xl md:hidden">
-        <div className="mx-auto grid max-w-md grid-cols-[1fr_auto_auto] gap-2">
+      <div className="no-print pointer-events-none fixed inset-x-0 bottom-[calc(4.7rem+env(safe-area-inset-bottom))] z-30 bg-gradient-to-t from-paper via-paper/90 to-transparent px-3 pb-2 pt-6 md:hidden">
+        <div className="pointer-events-auto mx-auto grid max-w-md grid-cols-[1fr_auto_auto] gap-2">
           <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-brand"><WhatsAppIcon /> Enquire</a>
           <a href={tel} className="btn btn-line w-12 !px-0" aria-label={`Call ${COMPANY.phones[0]}`}><PhoneIcon /></a>
           <Link href={`/contact?product=${encodeURIComponent(p.name)}`} className="btn btn-ink">Samples</Link>

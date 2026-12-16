@@ -18,21 +18,21 @@ export default function TabBar() {
   const active = (href) => (href === '/' ? pathname === '/' : pathname.startsWith(href) || (href === '/products' && /^\/(therapy|compositions)/.test(pathname)));
 
   return (
-    <nav aria-label="Primary" className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/92 backdrop-blur-xl safe-bottom md:hidden">
-      <ul className="mx-auto grid h-[4.25rem] max-w-md grid-cols-5">
+    <nav aria-label="Primary" className="no-print fixed inset-x-3 bottom-[calc(0.6rem+env(safe-area-inset-bottom))] z-40 rounded-[1.6rem] bg-surface/95 shadow-[var(--shadow-clay)] backdrop-blur-xl md:hidden">
+      <ul className="mx-auto grid h-[4.1rem] max-w-md grid-cols-5 px-1">
         {TABS.map(([href, label, Icon]) => {
           const on = href && active(href);
-          const cls = `flex h-full flex-col items-center justify-center gap-1 text-[0.68rem] font-semibold tracking-wide transition-colors ${on ? 'text-brand' : 'text-ink-3'}`;
+          const cls = `flex h-full flex-col items-center justify-center gap-1 text-[0.66rem] font-semibold transition-colors ${on ? 'text-brand-deep' : 'text-ink-3'}`;
           return (
             <li key={label}>
               {href ? (
                 <Link href={href} aria-current={on ? 'page' : undefined} className={cls}>
-                  <span className={`grid h-7 w-12 place-items-center rounded-full transition-colors ${on ? 'bg-brand-soft' : ''}`}><Icon /></span>
+                  <span className={`grid h-7 w-12 place-items-center rounded-full transition-colors ${on ? 'bg-brand-soft shadow-[var(--shadow-clay-pressed)]' : ''}`}><Icon /></span>
                   {label}
                 </Link>
               ) : (
                 <button onClick={() => window.dispatchEvent(new Event('jmvk:search'))} className={`${cls} w-full`}>
-                  <span className="grid h-7 w-12 place-items-center rounded-full bg-ink text-white"><Icon width="18" height="18" /></span>
+                  <span className="btn-brand -mt-1 grid h-9 w-12 place-items-center rounded-full text-white"><Icon width="19" height="19" /></span>
                   {label}
                 </button>
               )}

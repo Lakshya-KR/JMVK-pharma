@@ -8,6 +8,7 @@
     "start": "npx serve@14 out -l 3000"
   },
   "dependencies": {
+    "lucide-react": "^1.93.0",
     "next": "^16.5.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"

@@ -37,7 +37,7 @@ export default async function MoleculePage({ params }) {
       <Breadcrumbs items={crumbs} />
       <header className="mt-5 max-w-3xl md:mt-8">
         <p className="kicker">Molecule · {products.length} brand{products.length > 1 ? 's' : ''}</p>
-        <h1 className="display mt-2 text-[2.7rem] md:text-7xl">{ing.name}</h1>
+        <h1 className="display mt-2 text-[2.21rem] md:text-6xl">{ing.name}</h1>
         <p className="mt-3 text-ink-2 md:mt-5 md:text-lg">JMVK Pharma brands containing {ing.name}: {products.map((p) => p.name).join(', ')}.</p>
       </header>
 
@@ -49,7 +49,7 @@ export default async function MoleculePage({ params }) {
             <li key={p.slug}>
               <Link href={`/products/${p.slug}`} className="grid gap-1 px-4 py-4 hover:bg-paper md:grid-cols-[1fr_8rem_10rem_2fr] md:items-baseline md:gap-6 md:px-6">
                 <span className="font-semibold text-brand">{p.name}</span>
-                <span className="font-mono text-xs uppercase text-ink-3">{p.form}</span>
+                <span className="font-bold text-xs uppercase text-ink-3">{p.form}</span>
                 <span className="font-mono text-sm">{own && own.strength !== 'As per label' ? own.strength : '—'}</span>
                 <span className="text-sm text-ink-2">{others.length ? `with ${others.join(' + ')}` : 'Single ingredient'}</span>
               </Link>
