@@ -6,6 +6,10 @@ import { requireAdmin } from '@/lib/auth';
 import { db, hasDatabase } from '@/lib/db';
 import { logout } from '../actions';
 
+// Admin pages read cookies and the database on every request; never prerender
+// them at build time (the build may run without DATABASE_URL).
+export const dynamic = 'force-dynamic';
+
 export default async function PanelLayout({ children }) {
   if (!hasDatabase) {
     return (
