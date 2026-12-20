@@ -2,7 +2,7 @@ import { COMPANY } from './products';
 
 // Public origin of the website: canonical URLs, Open Graph and sitemap.
 // Set NEXT_PUBLIC_SITE_URL in client/.env.local (or the host's env settings).
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://jmvkpharma.com').replace(/\/$/, '');
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://biovintispharma.com').replace(/\/$/, '');
 export const SITE_NAME = 'Biovintis Pharma';
 export const abs = (path) => `${SITE_URL}${path}`;
 

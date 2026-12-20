@@ -34,7 +34,7 @@ The goal is simple. When a doctor or patient searches a brand name such as "Vint
 
 ## Go-live checklist
 
-1. Set `NEXT_PUBLIC_SITE_URL` to the real domain (for example `https://www.biovintispharma.com` or whichever domain the client uses, exactly as it will be served, with or without www, using one form only) in the host's environment, then build and deploy. Every canonical URL, the sitemap and the JSON-LD depend on this value.
+1. Set `NEXT_PUBLIC_SITE_URL` to the real domain (`https://biovintispharma.com` (the code default), exactly as it will be served, with or without www, using one form only) in the host's environment, then build and deploy. Every canonical URL, the sitemap and the JSON-LD depend on this value.
 2. Redirect the other host (www or non-www) and http to that one URL with a 301.
 3. Add the domain to **Google Search Console**. Use the HTML-tag method by putting the token in `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` and redeploying, or use DNS verification.
 4. Submit `https://<domain>/sitemap.xml` in Search Console.
