@@ -30,7 +30,7 @@ The goal is simple. When a doctor or patient searches a brand name such as "Vint
 - Search Console and Bing verification tags are emitted only when these environment variables are set:
   `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `NEXT_PUBLIC_BING_SITE_VERIFICATION` (optionally `NEXT_PUBLIC_YANDEX_VERIFICATION`).
 
-**When product data changes:** edit `client/lib/products.js` and bump `CATALOGUE_UPDATED` at the top of that file.
+**When product data changes:** edit `lib/products.js` and bump `CATALOGUE_UPDATED` at the top of that file.
 
 ## Go-live checklist
 
@@ -54,14 +54,12 @@ The goal is simple. When a doctor or patient searches a brand name such as "Vint
 
 ## Ratings and reviews (genuine only)
 
-There are no ratings on the site today, and none are faked. Fake reviews or rating markup break Google's policies, can lead to a manual penalty, and are a legal risk for medicine marketing in India.
+No ratings are ever invented. Fake reviews or rating markup break Google's policies, can lead to a manual penalty, and are a legal risk for a medicine website.
 
-The code is ready for real reviews. Each product in `lib/products.js` has a `reviews: []` field. When it contains genuine entries (`{ author, role, rating, body, date }`), the page automatically shows a visible rating section and adds `aggregateRating` and `review` to the Drug JSON-LD. With an empty list, nothing is shown.
-
-To collect genuine reviews:
-1. **Store** the feedback form's submissions. Today it only posts to `/contact`, and nothing is saved. The server needs a reviews table (product, reviewer name, profession or registration number, rating, text, date, consent flag, status).
-2. **Moderate** before publishing: verify that the reviewer is a real doctor, chemist or patient, remove anything that makes medical claims beyond the label, and keep evidence of consent.
-3. **Publish** approved reviews into the product data, either at build time or by fetching them, and redeploy. Stars show only from these approved entries.
+How genuine ratings work now:
+1. A doctor rates a product with the form at the bottom of its page. It is saved in the database as **pending**, with their name, speciality, email and optional phone (email and phone are never shown publicly).
+2. An admin reviews it at **`/admin/reviews`** and approves or rejects it. Only approve feedback you can verify came from a real prescriber.
+3. On approval the product page is rebuilt straight away: it shows the stars and the review, and its `Drug` JSON-LD gains `aggregateRating` and `review`. Rejecting or deleting removes them again.
 4. Google's limits: Google does not show stars for reviews a business writes about itself ("self-serving" reviews on your own Organization or LocalBusiness), and reviews must be visible on the page that carries the markup. Product or Drug reviews from real third parties are eligible, but Google decides whether to show them.
 5. For reputation outside the website, ask satisfied distributors and doctors to review the **Google Business Profile**. Those stars show in Maps and in brand searches, and are the legitimate way to get "good feedback" visible on Google.
 

@@ -1,118 +1,49 @@
 # Biovintis Pharma Website
 
-Public website of **Biovintis Pharma Pvt Ltd, a division of JMVK Pharma Pvt Ltd**.
+Website of **Biovintis Pharma Pvt Ltd, a division of JMVK Pharma Pvt Ltd**: the full 2026 product catalogue with exact compositions, a searchable salt index, the digital brochure, doctor reviews, enquiries and partner accounts.
 
-A full-stack pharmaceutical company website built with React.js and Node.js.
+## One Next.js app
 
-## Features
+Everything (public website, admin panel, API and database access) is a single **Next.js 16 (App Router)** app at the repository root. The old `admin/` (Vite) and `server/` (Express + MongoDB on Render) apps have been removed.
 
-- Home Page with brand story and mission
-- Product Catalog (Tablets, Syrups, Injections, etc.)
-- Contact Page with form and address/map
-- About Us, Vision/Mission, CSR activities
-- Career Page
-- Login/Register Panel for clients/distributors
-- Admin Panel for product management
+| Path | What it is |
+|---|---|
+| `app/(site)/` | Public website: catalogue, product pages, salt index, brochure, contact, career, partner login/register, partner account |
+| `app/admin/` | Admin panel: enquiries, product review moderation, partners, password settings (`/admin`) |
+| `app/api/` | API routes: `enquiries`, `reviews`, `auth/login`, `auth/register`, `auth/logout` |
+| `lib/products.js` | The 42-product catalogue from the 2026 brochure (source of truth for product pages) |
+| `lib/db.js`, `lib/schema.js` | Postgres (Neon) connection; tables are created automatically on first use |
+| `lib/auth.js` | Sessions (signed HTTP-only cookie) and bcrypt password hashing |
+| `lib/seo.js`, `lib/site.js` | Metadata, JSON-LD, llms.txt |
 
-## Website (client/) — Next.js
+Public pages are pre-rendered to static HTML at build time, so they never "sleep". A product page is rebuilt automatically when an admin approves or removes one of its reviews.
 
-The public website in `client/` is a **Next.js 16 (App Router)** app, exported as a fully static site.
+### Run locally
 
-- **Run locally:** `cd client && npm install && npm run dev` → http://localhost:3000
-- **Build:** `npm run build` → static site in `client/out/` (preview it with `npm start`)
-- **Deploy:** Vercel (auto-detects Next.js) or Netlify with build command `npm run build` and publish directory `out`. Any static host works.
-- **Environment** (`client/.env.local`, or the host's settings):
-
-  ```
-  NEXT_PUBLIC_SITE_URL=https://your-domain.com      # canonical URLs, sitemap, Open Graph
-  NEXT_PUBLIC_API_URL=https://jmvk-pharma.onrender.com/api   # Express backend (server/)
-  ```
-
-- **Catalogue data:** `client/lib/products.js` — 42 products from the 2026 Biovintis product-detail brochure (composition, strengths, indications, pack, flavour). Brochure page images live in `client/public/brochure/`.
-- **Pages:** `/products` (search + filters), `/products/[slug]`, `/therapy/[id]`, `/compositions` (A–Z salt index) and `/compositions/[slug]`, `/brochure` (full-screen presenter + PDF), `/about`, `/contact`, `/career`, `/login`, `/register`.
-- **SEO:** every page is pre-built HTML with its own title, description, canonical URL, Open Graph tags and schema.org JSON-LD (`Drug`, `BreadcrumbList`, `ItemList`, `Organization`, `WebSite` search box). `sitemap.xml`, `robots.txt` and the web manifest are generated at build time.
-- **Design:** mobile-first — bottom tab bar, full-screen instant search (⌘K / `/` on desktop), bottom-sheet filters, sticky WhatsApp / call bar on product pages. Fonts: Instrument Serif (headings), Geist (text), Geist Mono (strengths & labels).
-- **Admin:** product and enquiry management is the separate `admin/` app.
-
-## Tech Stack
-
-- Frontend: Next.js 16 (React 19, Tailwind CSS v4)
-- Backend: Node.js + Express.js
-- Database: MongoDB
-- Admin Panel: React Admin
-
-## Project Structure
-
-```
-JMVK-pharma/
-├── client/          # React frontend
-├── server/          # Express backend
-└── README.md
-```
-
-## Setup Instructions
-
-### Prerequisites
-
-- Node.js (v14 or higher)
-- MongoDB
-- npm or yarn
-
-### Frontend Setup
-
-1. Navigate to the client directory:
-```bash
-cd client
-```
-
-2. Install dependencies:
 ```bash
 npm install
+cp .env.example .env.local   # then fill in DATABASE_URL etc.
+npm run dev                  # http://localhost:3000, admin at /admin/login
 ```
 
-3. Start the development server:
-```bash
-npm run dev
-```
+### Environment variables
 
-### Backend Setup
+| Name | Purpose |
+|---|---|
+| `DATABASE_URL` | Neon **pooled** connection string |
+| `SESSION_SECRET` | Random string of at least 32 characters (signs login cookies) |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Create the first admin on the first sign-in at `/admin/login`; change the password afterwards in Admin > Settings |
+| `NEXT_PUBLIC_SITE_URL` | `https://biovintispharma.com` |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `NEXT_PUBLIC_BING_SITE_VERIFICATION` | Optional |
 
-1. Navigate to the server directory:
-```bash
-cd server
-```
+### Deploy (free): Neon + Netlify
 
-2. Install dependencies:
-```bash
-npm install
-```
+1. **Neon:** create a free project at neon.tech (region: Asia Pacific, Singapore or Mumbai if offered). Copy the **pooled** connection string from *Connect*.
+2. **Netlify:** *Add new project > Import from Git >* this repository. Netlify detects Next.js; `netlify.toml` sets the build. Leave the base directory empty.
+3. In *Site configuration > Environment variables* add the variables above, then deploy.
+4. Open `/admin/login` and sign in with `ADMIN_EMAIL` / `ADMIN_PASSWORD`, then change the password in *Settings*.
+5. *Domain management:* add `biovintispharma.com` and follow Netlify's DNS instructions in Hostinger. Keep Hostinger's MX records for email.
 
-3. Create a .env file with the following variables:
-```
-PORT=5000
-MONGODB_URI=your_mongodb_uri
-JWT_SECRET=your_jwt_secret
-```
+The app also runs unchanged on Vercel (`vercel.json`), but Vercel's free Hobby plan is for non-commercial use.
 
-4. Start the server:
-```bash
-npm run dev
-```
-
-## Environment Variables
-
-Create a `.env` file in the server directory with the following variables:
-
-```
-PORT=5000
-MONGODB_URI=your_mongodb_uri
-JWT_SECRET=your_jwt_secret
-```
-
-## Contributing
-
-1. Fork the repository
-2. Create your feature branch
-3. Commit your changes
-4. Push to the branch
-5. Create a new Pull Request 
+See `SEO.md` for the search-engine checklist.
