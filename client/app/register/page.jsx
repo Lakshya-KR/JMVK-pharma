@@ -1,7 +1,7 @@
 import { RegisterForm } from '@/components/Forms';
 import { pageMeta } from '@/lib/site';
 
-export const metadata = pageMeta({ title: 'Partner registration', description: 'Create a JMVK Pharma partner account for chemists, stockists and distributors.', path: '/register', noindex: true });
+export const metadata = pageMeta({ title: 'Partner registration', description: 'Create a Biovintis Pharma partner account for chemists, stockists and distributors.', path: '/register', noindex: true });
 
 export default function RegisterPage() {
   return (

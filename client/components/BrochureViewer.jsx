@@ -69,7 +69,7 @@ export default function BrochureViewer({ pages }) {
     <>
       <div className="mt-6 flex flex-col gap-2 sm:flex-row md:mt-8">
         <button onClick={() => setPresent(0)} className="btn btn-brand"><Play size={16} strokeWidth={2.4} fill="currentColor" aria-hidden="true" /> Present full-screen</button>
-        <a href="/jmvk-pharma-product-brochure-2026.pdf" download className="btn btn-line"><DownloadIcon /> Download PDF · 4.7 MB</a>
+        <a href="/biovintis-pharma-product-brochure-2026.pdf" download className="btn btn-line"><DownloadIcon /> Download PDF · 4.7 MB</a>
       </div>
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[15rem_1fr]">

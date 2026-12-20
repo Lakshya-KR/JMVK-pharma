@@ -8,7 +8,7 @@ import { breadcrumbLd, graph, pageMeta } from '@/lib/site';
 
 export const metadata = pageMeta({
   title: 'Contact, Samples & Distribution Enquiries',
-  description: `Contact JMVK Pharma, New Delhi: ${COMPANY.phones.join(', ')} · ${COMPANY.email}. Request product literature, samples or distribution / franchise information.`,
+  description: `Contact Biovintis Pharma (a division of JMVK Pharma Pvt Ltd), New Delhi: ${COMPANY.phones.join(', ')} · ${COMPANY.email}. Request product literature, samples or distribution / franchise information.`,
   path: '/contact',
 });
 
@@ -41,7 +41,8 @@ export default function ContactPage() {
 
         <aside className="space-y-4">
           <div className="clay-dark rounded-[1.75rem] p-6 md:p-8">
-            <h2 className="display text-3xl text-white">Head office</h2>
+            <h2 className="display text-3xl text-white">Corporate office</h2>
+            <p className="mt-1 text-sm text-white/60">{COMPANY.parent.legalName}</p>
             <address className="mt-5 space-y-4 text-sm not-italic">
               <p className="flex gap-3"><PinIcon className="mt-0.5 shrink-0 text-brand-bright" />{a.street}, {a.locality} – {a.postalCode}</p>
               {COMPANY.phones.map((p) => <p key={p} className="flex gap-3"><PhoneIcon className="shrink-0 text-brand-bright" /><a href={`tel:${p.replace(/\s/g, '')}`} className="-my-2 py-2 hover:text-white">{p}</a></p>)}
@@ -56,8 +57,8 @@ export default function ContactPage() {
                 <div key={d} className="flex justify-between gap-4"><dt className="text-ink-2">{d}</dt><dd className="font-mono text-[0.8rem]">{t}</dd></div>
               ))}
             </dl>
-            <h2 className="mt-6 font-semibold">Manufacturing partner</h2>
-            <p className="mt-2 text-sm text-ink-2">{COMPANY.partner}<br />{COMPANY.partnerAddress}</p>
+            <h2 className="mt-6 font-semibold">{COMPANY.legalName}</h2>
+            <p className="mt-2 text-sm text-ink-2">{COMPANY.division}<br />{COMPANY.plantAddress}</p>
           </div>
         </aside>
       </div>

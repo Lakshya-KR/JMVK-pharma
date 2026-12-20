@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import SearchPanel from './SearchPanel';
 import { PhoneIcon, SearchIcon } from './Icons';
 import { COMPANY } from '@/lib/products';
+import Logo from './Logo';
 
 const NAV = [
   ['/products', 'Products'],
@@ -49,13 +50,7 @@ export default function Header() {
     <>
       <header className={`no-print sticky top-0 z-50 pt-[env(safe-area-inset-top)] transition-[background-color,box-shadow] duration-200 ${scrolled ? 'bg-paper/90 shadow-[0_10px_24px_-18px_rgb(30_72_50/.45)] backdrop-blur-xl' : 'bg-paper'}`}>
         <div className="wrap flex h-14 items-center gap-3 md:h-[4.5rem]">
-          <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="JMVK Pharma — home">
-            <img src="/logo.svg" alt="" width="36" height="36" className="h-10 w-10 rounded-[0.9rem] bg-white p-0.5 shadow-[var(--shadow-clay-sm)]" />
-            <span className="leading-none">
-              <span className="block font-brand text-[1.3rem] italic tracking-wide text-ink md:text-[1.45rem]">JMVK Pharma</span>
-              <span className="mt-0.5 hidden font-bold text-[0.58rem] uppercase tracking-[0.06em] text-brand sm:block md:hidden xl:block">Caring · Committed · For life</span>
-            </span>
-          </Link>
+          <Logo compact />
 
           <nav aria-label="Main" className="ml-2 hidden lg:ml-6 items-center gap-1 rounded-full bg-mist p-1 shadow-[var(--shadow-clay-pressed)] md:flex">
             {NAV.map(([href, label]) => (

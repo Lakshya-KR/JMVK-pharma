@@ -8,7 +8,7 @@ const PAGES = [...PRODUCTS].sort((a, b) => a.page - b.page);
 
 export const metadata = pageMeta({
   title: 'Product Brochure 2026 — Visual Aid for Doctors',
-  description: `Digital product brochure with all ${PRODUCTS.length} JMVK Pharma & Biovintis Pharma brands — composition, indications and pack details, page by page. Download the PDF.`,
+  description: `Digital product brochure with all ${PRODUCTS.length} Biovintis Pharma brands — composition, indications and pack details, page by page. Download the PDF.`,
   path: '/brochure',
   image: imageFor(PRODUCTS[0]),
 });

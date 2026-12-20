@@ -34,14 +34,14 @@ The goal is simple. When a doctor or patient searches a brand name such as "Vint
 
 ## Go-live checklist
 
-1. Set `NEXT_PUBLIC_SITE_URL` to the real domain (for example `https://www.jmvkpharma.com`, exactly as it will be served, with or without www, using one form only) in the host's environment, then build and deploy. Every canonical URL, the sitemap and the JSON-LD depend on this value.
+1. Set `NEXT_PUBLIC_SITE_URL` to the real domain (for example `https://www.biovintispharma.com` or whichever domain the client uses, exactly as it will be served, with or without www, using one form only) in the host's environment, then build and deploy. Every canonical URL, the sitemap and the JSON-LD depend on this value.
 2. Redirect the other host (www or non-www) and http to that one URL with a 301.
 3. Add the domain to **Google Search Console**. Use the HTML-tag method by putting the token in `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` and redeploying, or use DNS verification.
 4. Submit `https://<domain>/sitemap.xml` in Search Console.
 5. Use URL Inspection, then "Request indexing", for the 10 to 15 most important product pages, the home page and `/products`.
 6. Run 3 to 4 product URLs through Google's Rich Results Test and the Schema Markup Validator (validator.schema.org).
 7. In **Bing Webmaster Tools**, import the site from Search Console (or verify with `NEXT_PUBLIC_BING_SITE_VERIFICATION`) and submit the sitemap. Bing also feeds ChatGPT search and Copilot. Turn on **IndexNow** in Bing Webmaster so new pages are picked up quickly.
-8. Create or claim a **Google Business Profile** for JMVK Pharma Pvt. Ltd. (Uttam Nagar, New Delhi). Use the same name, address and phone as the website, and link to the site.
+8. Create or claim a **Google Business Profile** for Biovintis Pharma Pvt Ltd (a division of JMVK Pharma Pvt Ltd, Uttam Nagar, New Delhi). Use exactly the same name, address and phone as the website, and link to the site.
 9. Get links from real sources: distributors' and stockists' websites, IndiaMART, TradeIndia and Justdial listings (one listing per brand, linking to that product's page), and pharma directories. Links that use the brand name as the link text help brand-name rankings most.
 10. Add the website URL to the printed brochure, visual aids and packaging inserts. Searches that come from field promotion are the strongest signal for a brand.
 
@@ -64,3 +64,7 @@ To collect genuine reviews:
 3. **Publish** approved reviews into the product data, either at build time or by fetching them, and redeploy. Stars show only from these approved entries.
 4. Google's limits: Google does not show stars for reviews a business writes about itself ("self-serving" reviews on your own Organization or LocalBusiness), and reviews must be visible on the page that carries the markup. Product or Drug reviews from real third parties are eligible, but Google decides whether to show them.
 5. For reputation outside the website, ask satisfied distributors and doctors to review the **Google Business Profile**. Those stars show in Maps and in brand searches, and are the legitimate way to get "good feedback" visible on Google.
+
+## Brand framing
+
+The site presents **Biovintis Pharma Pvt Ltd, a division of JMVK Pharma Pvt Ltd**. The Organization JSON-LD names Biovintis Pharma Pvt Ltd with `parentOrganization` JMVK Pharma Pvt Ltd; every product's `manufacturer` points to that Organization. Keep the same name on Google Business Profile, IndiaMART-style listings and distributor links so Google treats them as one entity.

@@ -4,10 +4,16 @@
 // that are not printed on the approved brochure.
 
 export const COMPANY = {
-  name: 'JMVK Pharma',
-  legalName: 'JMVK Pharma Pvt. Ltd.',
-  partner: 'Biovintis Pharma Pvt Ltd',
-  partnerAddress: 'Plot-14, Sector-11, IIE SIDCUL, Haridwar, Uttarakhand',
+  // The site's brand: Biovintis Pharma, a division of JMVK Pharma Pvt. Ltd.
+  name: 'Biovintis Pharma',
+  legalName: 'Biovintis Pharma Pvt Ltd',
+  division: 'A division of JMVK Pharma Pvt Ltd',
+  divisionOf: 'a division of JMVK Pharma Pvt Ltd',
+  tagline: 'Caring · Committed · For life',
+  parent: { name: 'JMVK Pharma', legalName: 'JMVK Pharma Pvt Ltd' },
+  // Address printed on the Biovintis product brochure.
+  plantAddress: 'Plot-14, Sector-11, IIE SIDCUL, Haridwar, Uttarakhand',
+  // Corporate office (JMVK Pharma Pvt Ltd), used for all enquiries.
   hqAddress: {
     street: 'House no. 248/249, 3rd floor, Left side, Block-B, Mohan Garden, Uttam Nagar (Near Himachal Sweet)',
     locality: 'New Delhi',

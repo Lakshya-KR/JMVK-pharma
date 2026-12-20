@@ -3,7 +3,7 @@ import { COMPANY } from './products';
 // Public origin of the website: canonical URLs, Open Graph and sitemap.
 // Set NEXT_PUBLIC_SITE_URL in client/.env.local (or the host's env settings).
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://jmvkpharma.com').replace(/\/$/, '');
-export const SITE_NAME = 'JMVK Pharma';
+export const SITE_NAME = 'Biovintis Pharma';
 export const abs = (path) => `${SITE_URL}${path}`;
 
 export const clip = (s, n = 158) => (s.length <= n ? s : `${s.slice(0, n - 1).replace(/\s+\S*$/, '')}…`);
@@ -38,9 +38,12 @@ export const organizationLd = {
   '@type': 'Organization',
   '@id': abs('/#organization'),
   name: COMPANY.legalName,
-  alternateName: COMPANY.name,
+  alternateName: [COMPANY.name, 'Biovintis', 'Biovintis Pharma Private Limited'],
+  description: `${COMPANY.legalName}, ${COMPANY.divisionOf}: pharmaceutical and nutraceutical brands for Indian prescribers.`,
+  slogan: COMPANY.tagline,
   url: abs('/'),
-  logo: abs('/logo.svg'),
+  logo: { '@type': 'ImageObject', url: abs('/logo-white.png'), width: 781, height: 305 },
+  image: abs('/og-image.jpg'),
   email: COMPANY.email,
   telephone: COMPANY.phones[0],
   address: {
@@ -50,6 +53,17 @@ export const organizationLd = {
     addressRegion: COMPANY.hqAddress.region,
     postalCode: COMPANY.hqAddress.postalCode,
     addressCountry: COMPANY.hqAddress.country,
+  },
+  location: {
+    '@type': 'Place',
+    name: `${COMPANY.legalName}, Haridwar`,
+    address: { '@type': 'PostalAddress', streetAddress: 'Plot-14, Sector-11, IIE SIDCUL', addressLocality: 'Haridwar', addressRegion: 'Uttarakhand', addressCountry: 'IN' },
+  },
+  parentOrganization: {
+    '@type': 'Organization',
+    '@id': abs('/#parent'),
+    name: COMPANY.parent.legalName,
+    alternateName: COMPANY.parent.name,
   },
   contactPoint: COMPANY.phones.map((telephone) => ({
     '@type': 'ContactPoint', telephone, contactType: 'sales', areaServed: 'IN', availableLanguage: ['en', 'hi'],

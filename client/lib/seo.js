@@ -129,7 +129,7 @@ export function sameMolecule(p) {
     .map((i) => ({ ...i, others: i.products.filter((s) => s !== p.slug).map((s) => productBySlug[s]) }));
 }
 
-const partnerAddress = (p) => (p.marketedBy === COMPANY.partner ? `, ${COMPANY.partnerAddress}` : '');
+const partnerAddress = (p) => (p.marketedBy === COMPANY.legalName ? `, ${COMPANY.divisionOf}, ${COMPANY.plantAddress}` : '');
 
 /**
  * FAQ built from catalogue fields only. Answers are arrays of text segments;
@@ -211,8 +211,8 @@ export function productLd(p, crumbs) {
   const rating = ratingSummary(p);
   const faq = productFaq(p);
 
-  const manufacturer = p.marketedBy === COMPANY.partner
-    ? { '@type': 'Organization', name: p.marketedBy, address: { '@type': 'PostalAddress', streetAddress: 'Plot-14, Sector-11, IIE SIDCUL', addressLocality: 'Haridwar', addressRegion: 'Uttarakhand', addressCountry: 'IN' } }
+  const manufacturer = p.marketedBy === COMPANY.legalName
+    ? { '@id': abs('/#organization') }
     : { '@type': 'Organization', name: p.marketedBy };
 
   const drug = {
@@ -287,7 +287,7 @@ export function llmsText({ full = false } = {}) {
   const lines = [
     `# ${SITE_NAME}`,
     '',
-    `> ${COMPANY.legalName} (New Delhi, India) publishes the product catalogue of ${PRODUCTS.length} pharmaceutical and nutraceutical brands marketed with ${COMPANY.partner}. Each product page lists the exact composition (ingredients and strength per unit), uses (indications), dosage form, pack size and marketer, transcribed from the approved product brochure.`,
+    `> ${COMPANY.legalName}, ${COMPANY.divisionOf} (New Delhi, India), publishes the product catalogue of its ${PRODUCTS.length} pharmaceutical and nutraceutical brands. Each product page lists the exact composition (ingredients and strength per unit), uses (indications), dosage form, pack size and marketer, transcribed from the approved product brochure.`,
     '',
     `Catalogue last checked: ${CATALOGUE_UPDATED}. Information is for registered medical practitioners; patients should consult a doctor before using any medicine.`,
     '',

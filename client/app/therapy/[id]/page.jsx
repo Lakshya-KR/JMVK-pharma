@@ -19,7 +19,7 @@ export async function generateMetadata({ params }) {
   const list = PRODUCTS.filter((p) => p.category === c.id);
   return pageMeta({
     title: `${c.name} Products — Brands & Compositions`,
-    description: clip(`${c.name} range from JMVK Pharma: ${list.map((p) => p.name).join(', ')}. ${c.blurb}`),
+    description: clip(`${c.name} range from Biovintis Pharma: ${list.map((p) => p.name).join(', ')}. ${c.blurb}`),
     path: `/therapy/${c.id}`,
   });
 }

@@ -8,11 +8,11 @@ import CategoryIcon from '@/components/CategoryIcon';
 
 export const metadata = {
   ...pageMeta({
-    title: 'JMVK Pharma — Pharmaceutical Products, Compositions & Brochure',
-    description: `Browse ${PRODUCTS.length} pharmaceutical brands from JMVK Pharma & Biovintis Pharma: respules, antibiotics, PPIs, vitamins, paediatric drops and syrups. Search by brand, salt or indication.`,
+    title: 'Biovintis Pharma: Pharmaceutical Products, Compositions & Brochure',
+    description: `Browse ${PRODUCTS.length} pharmaceutical brands from Biovintis Pharma Pvt Ltd (a division of JMVK Pharma Pvt Ltd): respules, antibiotics, PPIs, vitamins, paediatric drops and syrups. Search by brand, salt or indication.`,
     path: '/',
   }),
-  title: { absolute: 'JMVK Pharma — Pharmaceutical Products, Compositions & Brochure' },
+  title: { absolute: 'Biovintis Pharma: Pharmaceutical Products, Compositions & Brochure' },
 };
 
 const FEATURED = [
@@ -39,7 +39,7 @@ export default function Home() {
               <em className="text-brand">One search.</em>
             </h1>
             <p className="mt-5 max-w-lg text-[1.0625rem] leading-relaxed text-ink-2 md:mt-7 md:text-lg">
-              The complete JMVK Pharma portfolio of {PRODUCTS.length} formulations — exact composition, strengths,
+              The complete Biovintis Pharma portfolio of {PRODUCTS.length} formulations — exact composition, strengths,
               indications and pack sizes, built for doctors on the go.
             </p>
             <div className="mt-7 md:mt-9">
@@ -146,7 +146,7 @@ export default function Home() {
               <p className="mt-4 max-w-md text-white/75">All {PRODUCTS.length} product pages — swipe on your phone, or present full-screen during detailing.</p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link href="/brochure" className="btn btn-line">Open brochure <ArrowRight /></Link>
-                <a href="/jmvk-pharma-product-brochure-2026.pdf" download className="btn btn-glass"><DownloadIcon /> Download PDF</a>
+                <a href="/biovintis-pharma-product-brochure-2026.pdf" download className="btn btn-glass"><DownloadIcon /> Download PDF</a>
               </div>
             </div>
             <div className="grid grid-cols-3 gap-2 md:gap-3" aria-hidden="true">

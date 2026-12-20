@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { CATEGORIES, COMPANY, PRODUCTS } from '@/lib/products';
 import { MailIcon, PhoneIcon, PinIcon } from './Icons';
+import Logo from './Logo';
 
 export default function Footer() {
   const a = COMPANY.hqAddress;
@@ -9,10 +10,10 @@ export default function Footer() {
       <div className="wrap py-14 md:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
           <div>
-            <p className="font-brand text-3xl italic text-white">JMVK Pharma</p>
+            <Logo dark asLink={false} />
             <p className="mt-4 max-w-sm text-sm leading-relaxed">
-              {PRODUCTS.length} formulations across respiratory, anti-infective, gastro, pain, nutrition and liver care —
-              in association with {COMPANY.partner}, Haridwar.
+              {COMPANY.legalName}, {COMPANY.divisionOf}: {PRODUCTS.length} formulations across respiratory,
+              anti-infective, gastro, pain, nutrition and liver care.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               <a href={`tel:${COMPANY.phones[0].replace(/\s/g, '')}`} className="btn btn-sm bg-white text-ink shadow-[var(--shadow-clay-sm)]">Call us</a>
@@ -42,7 +43,7 @@ export default function Footer() {
           </div>
 
           <address className="not-italic">
-            <h2 className="font-bold text-[0.68rem] uppercase tracking-[0.06em] text-white/60">Head office</h2>
+            <h2 className="font-bold text-[0.68rem] uppercase tracking-[0.06em] text-white/60">Corporate office · {COMPANY.parent.name}</h2>
             <ul className="mt-4 space-y-3.5 text-sm">
               <li className="flex gap-3"><PinIcon className="mt-0.5 shrink-0 text-brand-bright" /><span>{a.street}, {a.locality} {a.postalCode}</span></li>
               {COMPANY.phones.map((p) => (
@@ -55,7 +56,7 @@ export default function Footer() {
 
         <p className="mt-14 border-t border-white/10 pt-6 text-xs leading-relaxed text-white/55">
           Product information on this website is intended for registered medical practitioners and is not a substitute for professional
-          medical advice. © {new Date().getFullYear()} {COMPANY.legalName}. Brands shown are trademarks of their respective owners.
+          medical advice. © {new Date().getFullYear()} {COMPANY.legalName} ({COMPANY.divisionOf}). Brands shown are trademarks of their respective owners.
         </p>
       </div>
     </footer>

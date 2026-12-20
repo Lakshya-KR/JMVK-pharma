@@ -8,7 +8,7 @@ import CategoryIcon from '@/components/CategoryIcon';
 
 export const metadata = pageMeta({
   title: 'About Us',
-  description: 'JMVK Pharma markets quality-assured formulations across respiratory, anti-infective, gastro, pain, nutrition and liver care — in association with Biovintis Pharma Pvt Ltd, Haridwar.',
+  description: 'Biovintis Pharma Pvt Ltd, a division of JMVK Pharma Pvt Ltd, markets quality-assured formulations across respiratory, anti-infective, gastro, pain, nutrition and liver care.',
   path: '/about',
 });
 
@@ -31,9 +31,9 @@ export default function AboutPage() {
           <h1 className="display mt-2 text-[2.54rem] md:text-8xl">Caring. Committed. <em className="text-brand">For life.</em></h1>
         </div>
         <p className="text-[1.0625rem] leading-relaxed text-ink-2 md:text-lg">
-          <span className="font-brand pr-1 text-xl italic text-ink">JMVK Pharma</span> is a New Delhi–based pharmaceutical marketing company
-          bringing {PRODUCTS.length} carefully chosen formulations to doctors and patients across India — in association with{' '}
-          {COMPANY.partner}, {COMPANY.partnerAddress}.
+          <strong className="font-display font-extrabold text-ink">{COMPANY.legalName}</strong> is a division of{' '}
+          {COMPANY.parent.legalName}, New Delhi, bringing {PRODUCTS.length} carefully chosen formulations to doctors and
+          patients across India. Address as printed on our brochure: {COMPANY.plantAddress}.
         </p>
       </header>
 

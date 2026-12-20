@@ -1,7 +1,7 @@
 import { LoginForm } from '@/components/Forms';
 import { pageMeta } from '@/lib/site';
 
-export const metadata = pageMeta({ title: 'Partner login', description: 'Sign in to your JMVK Pharma partner account.', path: '/login', noindex: true });
+export const metadata = pageMeta({ title: 'Partner login', description: 'Sign in to your Biovintis Pharma partner account.', path: '/login', noindex: true });
 
 export default function LoginPage() {
   return (

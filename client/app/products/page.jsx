@@ -8,14 +8,14 @@ import { breadcrumbLd, graph, itemListLd, pageMeta } from '@/lib/site';
 
 export const metadata = pageMeta({
   title: `All Products — ${PRODUCTS.length} Brands with Composition`,
-  description: 'Complete JMVK Pharma product list with composition, strength, dosage form and indications. Filter by therapy area or dosage form, or search by salt name.',
+  description: 'Complete Biovintis Pharma product list with composition, strength, dosage form and indications. Filter by therapy area or dosage form, or search by salt name.',
   path: '/products',
 });
 
 export default function ProductsPage() {
   return (
     <div className="wrap pt-5 md:pt-10">
-      <JsonLd data={graph(breadcrumbLd([['Home', '/'], ['Products', '/products']]), itemListLd('JMVK Pharma product catalogue', PRODUCTS))} />
+      <JsonLd data={graph(breadcrumbLd([['Home', '/'], ['Products', '/products']]), itemListLd('Biovintis Pharma product catalogue', PRODUCTS))} />
       <Breadcrumbs items={[['Home', '/'], ['Products', '/products']]} />
       <header className="mt-5 max-w-3xl md:mt-8">
         <p className="kicker">Catalogue</p>

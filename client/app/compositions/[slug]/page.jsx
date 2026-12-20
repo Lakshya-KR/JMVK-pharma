@@ -17,7 +17,7 @@ export async function generateMetadata({ params }) {
   const names = ing.products.map((s) => productBySlug[s].name);
   return pageMeta({
     title: clip(`${ing.name} Brands — ${names.join(', ')}`, 60),
-    description: clip(`JMVK Pharma brands containing ${ing.name}: ${names.join(', ')}. Full composition, strength, dosage form and indications.`),
+    description: clip(`Biovintis Pharma brands containing ${ing.name}: ${names.join(', ')}. Full composition, strength, dosage form and indications.`),
     path: `/compositions/${ing.slug}`,
   });
 }
@@ -38,7 +38,7 @@ export default async function MoleculePage({ params }) {
       <header className="mt-5 max-w-3xl md:mt-8">
         <p className="kicker">Molecule · {products.length} brand{products.length > 1 ? 's' : ''}</p>
         <h1 className="display mt-2 text-[2.21rem] md:text-6xl">{ing.name}</h1>
-        <p className="mt-3 text-ink-2 md:mt-5 md:text-lg">JMVK Pharma brands containing {ing.name}: {products.map((p) => p.name).join(', ')}.</p>
+        <p className="mt-3 text-ink-2 md:mt-5 md:text-lg">Biovintis Pharma brands containing {ing.name}: {products.map((p) => p.name).join(', ')}.</p>
       </header>
 
       <ul className="clay-list mt-7">

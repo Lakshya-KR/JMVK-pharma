@@ -1,4 +1,6 @@
-# JMVK Pharma Website
+# Biovintis Pharma Website
+
+Public website of **Biovintis Pharma Pvt Ltd, a division of JMVK Pharma Pvt Ltd**.
 
 A full-stack pharmaceutical company website built with React.js and Node.js.
 

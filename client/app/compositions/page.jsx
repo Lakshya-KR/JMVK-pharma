@@ -6,7 +6,7 @@ import { breadcrumbLd, graph, pageMeta } from '@/lib/site';
 
 export const metadata = pageMeta({
   title: 'Composition (Salt) Index A–Z',
-  description: `Find JMVK Pharma brands by molecule: ${ingredientIndex.slice(0, 12).map((i) => i.name).join(', ')} and ${ingredientIndex.length - 12} more ingredients.`,
+  description: `Find Biovintis Pharma brands by molecule: ${ingredientIndex.slice(0, 12).map((i) => i.name).join(', ')} and ${ingredientIndex.length - 12} more ingredients.`,
   path: '/compositions',
 });
 

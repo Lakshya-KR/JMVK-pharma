@@ -46,7 +46,7 @@ export default async function ProductPage({ params }) {
   const related = PRODUCTS.filter((x) => x.slug !== p.slug && (x.category === p.category || sharesMolecule(x)))
     .sort((a, b) => Number(sharesMolecule(b)) - Number(sharesMolecule(a)))
     .slice(0, 3);
-  const enquiry = encodeURIComponent(`Hello JMVK Pharma, I would like details / samples of ${p.name} (${p.generic}).`);
+  const enquiry = encodeURIComponent(`Hello Biovintis Pharma, I would like details / samples of ${p.name} (${p.generic}).`);
   const wa = `https://wa.me/${COMPANY.whatsapp}?text=${enquiry}`;
   const tel = `tel:${COMPANY.phones[0].replace(/\s/g, '')}`;
   const facts = [['Form', p.form], ['Pack', p.pack], ['Dosage', p.dosage], ['Usage', p.usage], ['Flavour', p.flavour], ['Marketed by', p.marketedBy]].filter(([, v]) => v);
